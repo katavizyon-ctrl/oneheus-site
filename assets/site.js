@@ -88,7 +88,7 @@
         form.reportValidity();
         return;
       }
-      note.textContent = 'Not sent. This is a design preview and the form isn’t connected yet.';
+      note.textContent = 'Not sent: the form isn’t connected yet. Please email us at oneheus@gmail.com.';
     });
   }
 

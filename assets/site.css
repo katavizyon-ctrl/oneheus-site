@@ -264,6 +264,10 @@ a:hover .arrow { transform: translateX(4px); }
 .form-end { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 6px; }
 .form-note { font-size: 15px; color: var(--night-2); }
 .privacy { grid-column: 1 / -1; font-size: 14px; color: var(--night-2); }
+.connect-email { margin-top: 28px; font-size: 17px; color: var(--night-2); }
+.connect-email a { color: var(--night-ink); text-underline-offset: 4px; }
+.foot-small a { color: var(--night-ink); text-decoration: none; }
+.foot-small a:hover { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) {
   .connect-grid { grid-template-columns: 1fr; }
   .connect-intro, .form { grid-column: 1 / -1; }
