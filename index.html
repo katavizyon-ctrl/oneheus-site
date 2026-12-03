@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://oneheus.com/">
 <meta name="theme-color" content="#FFFFFF">
 <meta property="og:title" content="oneheus — Independent creative studio">
-<meta property="og:description" content="Ideas, films, and visual stories for independent businesses.">
+<meta property="og:description" content="Ideas, films, and visual stories for independent businesses in Chicagoland.">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.ico?v=2" sizes="any">
 <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
@@ -31,7 +31,6 @@
   <symbol id="oh" viewBox="0 0 506 298"><g fill-rule="evenodd"><path d="M130 47 C58 47 0 103 0 173 C0 242 56 298 130 298 C185 298 229 268 247 220 C261 184 290 170 330 161.5 C290 157 262 143 246 114 C220 69 179 47 130 47 Z M183 172 A53.5 57 0 1 1 76 172 A53.5 57 0 1 1 183 172 Z"/><path d="M268 0 H351 V99 C369 80 394 70 418 70 C469 70 506 108 506 166 V292 H422 V190 C422 158 408 140 386 140 C364 140 351 157 351 190 V292 H268 V279 C268 216 296 175 342 161.5 C296 152 268 121 268 74 Z"/></g></symbol>
 </svg>
 <a class="skip" href="#main">Skip to content</a>
-
 <header class="site-head">
   <div class="wrap head-row">
     <a class="lockup" href="#top" aria-label="oneheus, back to top">
@@ -40,8 +39,9 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a class="nav-link" href="#work">Work</a>
-      <a class="nav-link" href="#what-we-do">What We Do</a>
+      <a class="nav-link" href="#services">Services</a>
       <a class="nav-link" href="#about">About</a>
+      <a class="nav-link" href="#faq">FAQ</a>
       <a class="nav-cta" href="#connect">Let's connect</a>
     </nav>
   </div>
@@ -49,14 +49,13 @@
 
 <main id="main">
 
-  <!-- ============ Hero: typographic, the mark as a calm anchor ============ -->
+  <!-- ============ 1. Hero ============ -->
   <section class="hero" id="top" aria-labelledby="hero-title">
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-text">
           <h1 id="hero-title">See your brand <em>differently.</em></h1>
         </div>
-        <svg class="mark hero-mark" viewBox="0 0 506 298" aria-hidden="true"><use href="#oh"/></svg>
       </div>
       <div class="hero-foot">
         <p class="hero-sub"><strong>oneheus is an independent creative studio.</strong><br>We create ideas, films, and visual stories for independent businesses.</p>
@@ -68,190 +67,142 @@
     </div>
   </section>
 
-  <!-- ============ Film band: the hero film slot ============ -->
-  <section class="film-band night" aria-label="Film: The first ad.">
-    <div class="film-frame film-media hero-film">
-      <!-- HERO FILM: The first ad. Muted loop while on screen. Sound only on request. -->
-      <video controls muted playsinline loop preload="metadata" poster="assets/work/ad-1st-poster.jpg" width="1280" height="720"
-             aria-label="Film: The first ad, 15 s.">
-        <source src="assets/work/ad-1st.mp4" type="video/mp4">
+  <!-- Hero film (21:9). TO SWAP THE FILM: change the poster and <source> below, the aria-label and the caption.
+       Not autoplay. preload="metadata" only on this one video. -->
+  <section class="film-band night" aria-label="Featured film: Sense">
+    <div class="film-frame film-media hero-film hero-film--wide">
+      <video controls muted playsinline preload="metadata" poster="assets/work/ad-sense-poster.jpg" width="1280" height="720"
+             aria-label="Film: Sense, 1:03.">
+        <source src="assets/work/ad-sense.mp4" type="video/mp4">
       </video>
       <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
-      <p class="film-caption"><span><span class="film-caption-title">The first ad</span> · 15 s</span><span>Own-brand work · Made with generative AI</span></p>
     </div>
+    <p class="hero-film-caption"><span><span class="film-caption-title">Sense</span> · 1:03</span><span>Concept · Made with AI</span></p>
   </section>
 
-  <!-- ============ Work ============ -->
+  <!-- ============ 2. Work ============ -->
   <section class="work night section" id="work" aria-labelledby="work-title">
     <div class="wrap">
       <div class="work-head">
-        <h2 class="h2 rise" id="work-title">Good work begins with a good idea.</h2>
-        <p class="lede rise">Every piece here shows the work, the idea behind it, and an honest label for what it is.</p>
+        <h2 class="h2 rise" id="work-title">Selected work</h2>
+        <p class="lede rise">Original concepts and our own brand films. Every piece is labeled for what it is.</p>
       </div>
 
-      <!-- Ads: six finished films. Muted loops on screen; sound only on request. -->
-      <article class="films ads" aria-labelledby="ads-title">
-        <div class="films-text rise">
-          <div>
-            <p class="project-no">Films</p>
-            <h3 class="project-title" id="ads-title">Six ads, one idea each.</h3>
+      <div class="film-grid film-grid--six">
+        <figure class="film-item rise" id="film-tailor">
+          <div class="film-media">
+            <video controls muted playsinline loop preload="none" poster="assets/work/ad-tailor-poster.jpg" width="1280" height="720" aria-label="Film: The Tailor, 0:15.">
+              <source src="assets/work/ad-tailor.mp4" type="video/mp4">
+            </video>
+            <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
           </div>
-          <p class="idea"><b>How to read this:</b> each film carries a label. Own-brand work is made for oneheus. Original studio concepts are made to show what an idea can do, not for a client.</p>
-        </div>
-        <div class="film-grid film-grid--six">
-          <figure class="film-item rise">
-            <div class="film-media">
-              <video controls muted playsinline loop preload="none" poster="assets/work/ad-1st-poster.jpg" width="1280" height="720" aria-label="Film: The first ad, 15 s.">
-                <source src="assets/work/ad-1st.mp4" type="video/mp4">
-              </video>
-              <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
-            </div>
-            <figcaption><span>The first ad</span><span>15 s</span></figcaption>
-            <p class="film-label">Own-brand work. Made for oneheus.</p>
-          </figure>
-          <figure class="film-item rise">
-            <div class="film-media">
-              <video controls muted playsinline loop preload="none" poster="assets/work/ad-tinycrew-poster.jpg" width="1280" height="720" aria-label="Film: Tiny Crew, 33 s.">
-                <source src="assets/work/ad-tinycrew.mp4" type="video/mp4">
-              </video>
-              <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
-            </div>
-            <figcaption><span>Tiny Crew</span><span>33 s</span></figcaption>
-            <p class="film-label">Own-brand work. Made for oneheus.</p>
-          </figure>
-          <figure class="film-item rise">
-            <div class="film-media">
-              <video controls muted playsinline loop preload="none" poster="assets/work/ad-napkin-poster.jpg" width="1280" height="720" aria-label="Film: The Napkin, 17 s.">
-                <source src="assets/work/ad-napkin.mp4" type="video/mp4">
-              </video>
-              <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
-            </div>
-            <figcaption><span>The Napkin</span><span>17 s</span></figcaption>
-            <p class="film-label">Own-brand work. Made for oneheus.</p>
-          </figure>
-          <figure class="film-item rise">
-            <div class="film-media">
-              <video controls muted playsinline loop preload="none" poster="assets/work/ad-tailor-poster.jpg" width="1280" height="720" aria-label="Film: The Tailor, 15 s.">
-                <source src="assets/work/ad-tailor.mp4" type="video/mp4">
-              </video>
-              <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
-            </div>
-            <figcaption><span>The Tailor</span><span>15 s</span></figcaption>
-            <p class="film-label">Original studio concept. Not commissioned by a client.</p>
-          </figure>
-          <figure class="film-item rise">
-            <div class="film-media">
-              <video controls muted playsinline loop preload="none" poster="assets/work/ad-nuvola-poster.jpg" width="1280" height="720" aria-label="Film: Nuvola baby seat, 34 s.">
-                <source src="assets/work/ad-nuvola.mp4" type="video/mp4">
-              </video>
-              <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
-            </div>
-            <figcaption><span>Nuvola baby seat</span><span>34 s</span></figcaption>
-            <p class="film-label">Original studio concept. Not commissioned by a client.</p>
-          </figure>
-          <figure class="film-item rise">
-            <div class="film-media">
-              <video controls muted playsinline loop preload="none" poster="assets/work/ad-sense-poster.jpg" width="1280" height="720" aria-label="Film: Sense, 1:03.">
-                <source src="assets/work/ad-sense.mp4" type="video/mp4">
-              </video>
-              <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
-            </div>
-            <figcaption><span>Sense</span><span>1:03</span></figcaption>
-            <p class="film-label">Original studio concept. Not commissioned by a client.</p>
-          </figure>
-        </div>
-      </article>
+          <figcaption>
+            <div class="film-meta"><h3>The Tailor</h3><span class="film-time">0:15</span></div>
+            <span class="film-tag">Concept · AI</span>
+            <p class="film-idea"><!-- TODO: one-line idea for The Tailor --></p>
+          </figcaption>
+        </figure>
+        <figure class="film-item rise" id="film-napkin">
+          <div class="film-media">
+            <video controls muted playsinline loop preload="none" poster="assets/work/ad-napkin-poster.jpg" width="1280" height="720" aria-label="Film: The Napkin, 0:17.">
+              <source src="assets/work/ad-napkin.mp4" type="video/mp4">
+            </video>
+            <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
+          </div>
+          <figcaption>
+            <div class="film-meta"><h3>The Napkin</h3><span class="film-time">0:17</span></div>
+            <span class="film-tag">Own-brand · AI</span>
+            <p class="film-idea"><!-- TODO: one-line idea for The Napkin --></p>
+          </figcaption>
+        </figure>
+        <figure class="film-item rise" id="film-sense">
+          <div class="film-media">
+            <video controls muted playsinline loop preload="none" poster="assets/work/ad-sense-poster.jpg" width="1280" height="720" aria-label="Film: Sense, 1:03.">
+              <source src="assets/work/ad-sense.mp4" type="video/mp4">
+            </video>
+            <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
+          </div>
+          <figcaption>
+            <div class="film-meta"><h3>Sense</h3><span class="film-time">1:03</span></div>
+            <span class="film-tag">Concept · AI</span>
+            <p class="film-idea"><!-- TODO: one-line idea for Sense --></p>
+          </figcaption>
+        </figure>
+        <figure class="film-item rise" id="film-tinycrew">
+          <div class="film-media">
+            <video controls muted playsinline loop preload="none" poster="assets/work/ad-tinycrew-poster.jpg" width="1280" height="720" aria-label="Film: Tiny Crew, 0:33.">
+              <source src="assets/work/ad-tinycrew.mp4" type="video/mp4">
+            </video>
+            <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
+          </div>
+          <figcaption>
+            <div class="film-meta"><h3>Tiny Crew</h3><span class="film-time">0:33</span></div>
+            <span class="film-tag">Own-brand · AI</span>
+            <p class="film-idea"><!-- TODO: one-line idea for Tiny Crew --></p>
+          </figcaption>
+        </figure>
+        <figure class="film-item rise" id="film-nuvola">
+          <div class="film-media">
+            <video controls muted playsinline loop preload="none" poster="assets/work/ad-nuvola-poster.jpg" width="1280" height="720" aria-label="Film: Nuvola Baby Seat, 0:34.">
+              <source src="assets/work/ad-nuvola.mp4" type="video/mp4">
+            </video>
+            <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
+          </div>
+          <figcaption>
+            <div class="film-meta"><h3>Nuvola Baby Seat</h3><span class="film-time">0:34</span></div>
+            <span class="film-tag">Concept · AI</span>
+            <p class="film-idea"><!-- TODO: one-line idea for Nuvola Baby Seat --></p>
+          </figcaption>
+        </figure>
+        <figure class="film-item rise" id="film-first">
+          <div class="film-media">
+            <video controls muted playsinline loop preload="none" poster="assets/work/ad-1st-poster.jpg" width="1280" height="720" aria-label="Film: The First Ad, 0:15.">
+              <source src="assets/work/ad-1st.mp4" type="video/mp4">
+            </video>
+            <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
+          </div>
+          <figcaption>
+            <div class="film-meta"><h3>The First Ad</h3><span class="film-time">0:15</span></div>
+            <span class="film-tag">Own-brand · AI</span>
+            <p class="film-idea"><!-- TODO: one-line idea for The First Ad --></p>
+          </figcaption>
+        </figure>
+      </div>
 
-      <!-- Films: three cuts of one idea. Muted loops on screen; sound only on request. -->
-      <article class="films" aria-labelledby="films-title">
-        <div class="films-text rise">
-          <div>
-            <p class="project-no">Project 001 · Brand film</p>
-            <h3 class="project-title" id="films-title">oh, in hand.</h3>
-            <span class="label">Own-brand work · Made with generative AI</span>
-          </div>
-          <p class="idea"><b>The idea:</b> something that looks monumental turns out to fit in your hand. The same mark, seen differently.</p>
-        </div>
-        <div class="film-grid">
-          <figure class="film-item rise">
-            <div class="film-media">
-              <video controls muted playsinline loop preload="metadata" poster="assets/work/oh-in-hand-01-poster.jpg" width="854" height="480" aria-label="Film: a large black oh sculpture stands in a stone hall under a skylight. The view pulls back: it is a card held between two hands, which turns edge-on and disappears.">
-                <source src="assets/work/oh-in-hand-01.mp4" type="video/mp4">
-              </video>
-              <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
-            </div>
-            <figcaption><span>The hall</span><span>15 s</span></figcaption>
-          </figure>
-          <figure class="film-item rise">
-            <div class="film-media">
-              <video controls muted playsinline loop preload="metadata" poster="assets/work/oh-in-hand-02-poster.jpg" width="854" height="480" aria-label="Film: the oh sculpture in the stone hall becomes a card in someone's hands. The card turns to show its plain back.">
-                <source src="assets/work/oh-in-hand-02.mp4" type="video/mp4">
-              </video>
-              <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
-            </div>
-            <figcaption><span>The turn</span><span>15 s</span></figcaption>
-          </figure>
-          <figure class="film-item rise">
-            <div class="film-media">
-              <video controls muted playsinline loop preload="metadata" poster="assets/work/oh-in-hand-03-poster.jpg" width="854" height="480" aria-label="Film: the oh sculpture in a sunlit courtyard striped with shadows. The view pulls back to a card held in two hands, which turns edge-on.">
-                <source src="assets/work/oh-in-hand-03.mp4" type="video/mp4">
-              </video>
-              <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
-            </div>
-            <figcaption><span>The courtyard</span><span>15 s</span></figcaption>
-          </figure>
-        </div>
-      </article>
-
-      <a class="project rise" href="project-001-identity.html">
-        <div class="project-plate" aria-hidden="true">
-          <div class="plate-inner">
-            <svg class="mark" viewBox="0 0 506 298"><use href="#oh"/></svg>
-            <span class="plate-word">oneheus</span>
-          </div>
-        </div>
-        <div class="project-text">
-          <div>
-            <p class="project-no">Project 001</p>
-            <h3 class="project-title">The oneheus identity.</h3>
-            <span class="label">Own-brand work · Visual identity</span>
-            <p class="idea"><b>The idea:</b> two letters, o and h, that meet at a single point. Everything in the identity starts from that meeting.</p>
-          </div>
-          <span class="project-link">See how the mark was found <span class="arrow" aria-hidden="true">→</span></span>
-        </div>
+      <a class="project-row rise" href="project-001-identity.html">
+        <span class="pr-title"><b>Project 001 · oh, in hand.</b></span>
+        <span class="pr-text">The film and the mark behind our own brand.</span>
+        <span class="project-link">See the project <span class="arrow" aria-hidden="true">→</span></span>
       </a>
-
-      <p class="work-note rise">More films will appear here when they are finished, labeled for what they are.</p>
     </div>
   </section>
 
-  <!-- ============ What we do ============ -->
-  <section class="section" id="what-we-do" aria-labelledby="wwd-title">
+  <!-- ============ 3. Services ============ -->
+  <section class="section" id="services" aria-labelledby="services-title">
     <div class="wrap">
-      <p class="kicker rise">What we do</p>
-      <h2 class="h2 rise" id="wwd-title">Creative ideas, cinematic films, and visual storytelling.</h2>
+      <p class="kicker rise">Services</p>
+      <h2 class="h2 rise" id="services-title">Creative ideas, cinematic films, and visual storytelling.</h2>
       <div class="services">
         <article class="service rise">
           <h3>Brand Stories</h3>
           <p>Films that show what makes your business yours.</p>
-          <ul><li>Cinematic brand films</li><li>Brand storytelling</li></ul>
+          <a class="service-eg" href="project-001-identity.html#film">Example: oh, in hand <span class="arrow" aria-hidden="true">→</span></a>
         </article>
         <article class="service rise">
           <h3>Ads &amp; Campaigns</h3>
           <p>Short ideas built for the moment someone scrolls past.</p>
-          <ul><li>Product commercials</li><li>Social ads</li><li>Seasonal campaigns</li></ul>
+          <a class="service-eg" href="#film-tailor">Example: The Tailor <span class="arrow" aria-hidden="true">→</span></a>
         </article>
         <article class="service rise">
           <h3>Ongoing Creative</h3>
           <p>A steady creative partner, not a one-off vendor.</p>
-          <ul><li>Short-form content</li><li>Visual design</li><li>Monthly partnerships</li></ul>
+          <a class="service-eg" href="#film-tinycrew">Example: Tiny Crew <span class="arrow" aria-hidden="true">→</span></a>
         </article>
       </div>
-      <p class="services-close rise">Projects, campaigns or ongoing partnerships. We scope each one with you.</p>
     </div>
   </section>
 
-  <!-- ============ How it works (confirmed wording, exact) ============ -->
+  <!-- ============ 4. How it works (approved wording, exact) ============ -->
   <section class="how section" id="how" aria-labelledby="how-title">
     <div class="wrap">
       <p class="kicker rise">How it works</p>
@@ -264,7 +215,7 @@
     </div>
   </section>
 
-  <!-- ============ About ============ -->
+  <!-- ============ 5. About ============ -->
   <section class="section" id="about" aria-labelledby="about-title">
     <div class="wrap about-grid">
       <div>
@@ -272,21 +223,16 @@
         <h2 class="h2 rise" id="about-title">Curiosity is where we begin.</h2>
       </div>
       <div class="about-body rise">
-        <p>oneheus is a small, founder-led creative studio. Before we make anything, we want to understand your business: what you make, who it's for, and what makes it yours.</p>
-        <p>We combine creative direction, generative AI, and traditional editing to bring ideas to life. Every project starts with your brand, not the technology.</p>
+        <p>A small, founder-led studio. We learn your business before we make anything, then combine creative direction, generative AI and traditional editing. Ideas first, technology second.</p>
+        <!-- TODO (owner decision): location line for About and footer is pending. -->
         <p>We work remotely with independent businesses in Chicagoland, by email and video call.</p>
       </div>
-      <dl class="facts rise">
-        <dt>Studio</dt><dd>Independent, founder-led</dd>
-        <dt>Working with</dt><dd>Independent businesses in Chicagoland</dd>
-        <dt>How we think</dt><dd>Ideas first. Technology second.</dd>
-      </dl>
     </div>
   </section>
 
   <div class="wrap"><hr class="rule"></div>
 
-  <!-- ============ FAQ ============ -->
+  <!-- ============ 6. FAQ ============ -->
   <section class="section" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq-grid">
       <div>
@@ -323,27 +269,28 @@
     </div>
   </section>
 
-  <!-- ============ Let's connect ============ -->
+  <!-- ============ 7. Contact ============ -->
   <section class="night section" id="connect" aria-labelledby="connect-title">
     <div class="wrap connect-grid">
       <div class="connect-intro">
-        <p class="kicker rise">Let's connect</p>
         <h2 class="h2 rise" id="connect-title">Let's talk about your business.</h2>
         <p class="lede rise">You don't need a finished brief. A conversation is a good place to start.</p>
-        <p class="connect-email rise">Prefer email? <a href="mailto:oneheus@gmail.com">oneheus@gmail.com</a></p>
+        <!-- TODO: switch to hello@oneheus.com later. Change CONTACT_EMAIL in assets/site.js; it fills every [data-email] link. The address written here is only the no-JavaScript fallback. -->
+        <p class="connect-email rise">Prefer email? <a href="mailto:oneheus@gmail.com" data-email>oneheus@gmail.com</a></p>
       </div>
       <form class="form rise" id="connect-form" action="https://formspree.io/f/mjyrbvla" method="POST" data-endpoint="https://formspree.io/f/mjyrbvla" novalidate>
+        <p class="form-req field-wide"><span aria-hidden="true">*</span> Required</p>
         <div class="field">
-          <label for="f-email">Email</label>
-          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required aria-required="true">
         </div>
         <div class="field">
           <label for="f-name">Name <span>(optional)</span></label>
           <input id="f-name" name="name" type="text" autocomplete="name">
         </div>
         <div class="field field-wide">
-          <label for="f-message">Tell us about your business and what you'd like to achieve</label>
-          <textarea id="f-message" name="message" rows="4" required></textarea>
+          <label for="f-message">Tell us about your business and what you'd like to achieve <span class="req" aria-hidden="true">*</span></label>
+          <textarea id="f-message" name="message" rows="4" required aria-required="true"></textarea>
         </div>
         <div class="field field-wide">
           <label for="f-business">Business name, website or social link <span>(optional)</span></label>
@@ -365,14 +312,12 @@
     <div class="foot-grid">
       <a class="foot-mark" href="#top" aria-label="oneheus, back to top"><svg class="mark" viewBox="0 0 506 298" aria-hidden="true"><use href="#oh"/></svg></a>
       <nav class="foot-nav" aria-label="Footer">
-        <a href="#work">Work</a><a href="#what-we-do">What We Do</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#connect">Let's connect</a>
+        <a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#connect">Let's connect</a><a href="privacy.html">Privacy</a>
       </nav>
     </div>
     <div class="foot-small">
-      <span>© <span data-year>2026</span> oneheus. Independent creative studio.</span>
-      <a href="mailto:oneheus@gmail.com">oneheus@gmail.com</a>
+      <span>© <span data-year>2026</span> oneheus · Independent creative studio</span>
       <span>Working with Chicagoland businesses</span>
-      <a href="privacy.html">Privacy</a>
     </div>
   </div>
 </footer>

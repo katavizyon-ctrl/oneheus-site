@@ -1,6 +1,8 @@
 /* oneheus — site V4. Small, progressive: the page works fully without this file. */
 (function () {
   var root = document.documentElement;
+  // Contact email: change it here only (fills every [data-email] link and the menu). TODO: hello@oneheus.com later.
+  var CONTACT_EMAIL = 'oneheus@gmail.com';
 
   // Header hairline once the page scrolls
   var head = document.querySelector('.site-head');
@@ -14,7 +16,7 @@
   var navEl = head && head.querySelector('.nav');
   if (navEl) {
     var base = (navEl.querySelector('.nav-link').getAttribute('href').indexOf('index.html') === 0) ? 'index.html' : '';
-    var items = [['#work', 'Work'], ['#what-we-do', 'What we do'], ['#how', 'How we work'], ['#about', 'About'], ['#faq', 'FAQ'], ['#connect', "Let’s connect"]];
+    var items = [['#work', 'Work'], ['#services', 'Services'], ['#how', 'How it works'], ['#about', 'About'], ['#faq', 'FAQ'], ['#connect', "Let’s connect"]];
     var toggle = document.createElement('button');
     toggle.type = 'button'; toggle.className = 'nav-toggle';
     toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', 'menu-panel');
@@ -23,7 +25,7 @@
     panel.id = 'menu-panel'; panel.className = 'menu-panel'; panel.hidden = true;
     panel.innerHTML = '<nav aria-label="Sections"><ol>' + items.map(function (it) {
       return '<li><a href="' + base + it[0] + '">' + it[1] + '</a></li>';
-    }).join('') + '</ol></nav><p class="menu-foot"><span>Independent creative studio</span><a href="mailto:oneheus@gmail.com">oneheus@gmail.com</a></p>';
+    }).join('') + '</ol></nav><p class="menu-foot"><span>Independent creative studio</span><a href="mailto:' + CONTACT_EMAIL + '" data-email>' + CONTACT_EMAIL + '</a></p>';
     navEl.insertBefore(toggle, navEl.querySelector('.nav-cta'));
     head.appendChild(panel);
     var label = toggle.querySelector('.nt-label');
@@ -54,57 +56,34 @@
     targets.forEach(function (t) { t.classList.add('in', 'met'); });
   }
 
-  // Work films: muted loops that play only while on screen (and only if motion is allowed).
-  // "Play with sound" restarts one film with sound and mutes the others. Native controls stay without JS.
+  // Films: no autoplay. Native controls stay on; a poster shows until someone presses play.
+  // "Play with sound" restarts that film with sound. Starting one film pauses the others.
   var films = Array.prototype.slice.call(document.querySelectorAll('.film-media video'));
-  var canMove = root.classList.contains('motion');
-  films.forEach(function (v) { v.removeAttribute('controls'); });
-
-  // Hero film: a playlist of cuts, played in order and around again.
-  films.forEach(function (v) {
-    if (!v.dataset.playlist) return;
-    var srcs = v.dataset.playlist.split('|');
-    var titles = (v.dataset.titles || '').split('|');
-    var posters = (v.dataset.posters || '').split('|');
-    var frame = v.closest('.film-media');
-    var titleEl = frame.querySelector('[data-film-title]');
-    var countEl = frame.querySelector('[data-film-count]');
-    var i = 0;
-    v.addEventListener('ended', function () {
-      i = (i + 1) % srcs.length;
-      v.src = srcs[i];
-      if (posters[i]) v.poster = posters[i];
-      if (titleEl && titles[i]) titleEl.textContent = titles[i];
-      if (countEl) countEl.textContent = (i + 1) + '/' + srcs.length;
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
-    });
-  });
   var setSound = function (video, on) {
     video.muted = !on;
     var b = video.parentNode.querySelector('.film-sound');
+    if (!b) return;
     b.setAttribute('aria-pressed', on ? 'true' : 'false');
     b.textContent = on ? 'Sound off' : 'Play with sound';
   };
   films.forEach(function (v) {
     var btn = v.parentNode.querySelector('.film-sound');
-    btn.addEventListener('click', function () {
+    if (btn) btn.addEventListener('click', function () {
       var on = v.muted;
-      films.forEach(function (o) { if (o !== v) setSound(o, false); });
       setSound(v, on);
-      if (on) { v.currentTime = 0; v.play(); }
-      else if (!canMove) v.pause();
+      if (on) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
     });
+    v.addEventListener('play', function () {
+      films.forEach(function (o) { if (o !== v) { o.pause(); setSound(o, false); } });
+    });
+    v.addEventListener('volumechange', function () { setSound(v, !v.muted); });
   });
-  if (films.length && canMove && 'IntersectionObserver' in window) {
-    var vo = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        var v = e.target;
-        if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-        else { v.pause(); setSound(v, false); }
-      });
-    }, { threshold: 0.5 });
-    films.forEach(function (v) { vo.observe(v); });
-  }
+
+  // Contact email: one constant at the top of this file
+  document.querySelectorAll('[data-email]').forEach(function (a) {
+    a.textContent = CONTACT_EMAIL;
+    if (a.tagName === 'A') a.setAttribute('href', 'mailto:' + CONTACT_EMAIL);
+  });
 
   // Form: this design preview is not connected to anything. Say so; never fake success.
   var form = document.getElementById('connect-form');
@@ -119,7 +98,7 @@
       }
       var endpoint = form.getAttribute('data-endpoint');
       if (!endpoint) {
-        note.textContent = 'Not sent: the form isn’t connected yet. Please email us at oneheus@gmail.com.';
+        note.textContent = 'Not sent: the form isn’t connected yet. Please email us at ' + CONTACT_EMAIL + '.';
         return;
       }
       var btn = form.querySelector('button[type="submit"]');
@@ -131,7 +110,7 @@
           window.location.href = 'thanks.html';
         })
         .catch(function () {
-          note.textContent = 'Not sent. Something went wrong. Please email us at oneheus@gmail.com.';
+          note.textContent = 'Not sent. Something went wrong. Please email us at ' + CONTACT_EMAIL + '.';
         })
         .then(function () { btn.disabled = false; });
     });
