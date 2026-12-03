@@ -404,3 +404,5 @@ a:hover .arrow { transform: translateX(4px); }
 .thanks h1 em { font-variation-settings: "SOFT" 0, "WONK" 0; font-variant-ligatures: none; }
 .thanks .lede { max-width: 32em; margin-top: 24px; }
 .hero-actions-plain { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
+
+.faq-lede { margin: 18px 0 0; font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; color: var(--ink-2); max-width: 22em; }
