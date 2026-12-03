@@ -5,3 +5,4 @@ wrangler.jsonc
 .gitattributes
 README.md
 node_modules
+_upload
