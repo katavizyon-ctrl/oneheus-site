@@ -12,7 +12,7 @@
   --night-2: #A4A39D;
   --night-line: #2A2A28;
 
-  --display: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --display: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
   --wordmark: "Fraunces", Georgia, serif;
   --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -37,8 +37,8 @@ a { color: inherit; }
 h1, h2, h3, .serif {
   font-family: var(--display);
   font-weight: 500;
-  letter-spacing: -.035em;
-  line-height: 1.04;
+  letter-spacing: -.03em;
+  line-height: 1.05;
 }
 em { font-style: normal; }
 
