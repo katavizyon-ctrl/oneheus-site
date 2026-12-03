@@ -128,7 +128,7 @@
         .then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
           form.reset();
-          note.textContent = 'Thank you. We got your message and will reply by email.';
+          window.location.href = 'thanks.html';
         })
         .catch(function () {
           note.textContent = 'Not sent. Something went wrong. Please email us at oneheus@gmail.com.';

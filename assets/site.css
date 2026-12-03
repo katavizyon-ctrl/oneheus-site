@@ -398,3 +398,9 @@ a:hover .arrow { transform: translateX(4px); }
 .prose p { margin: 0 0 1em; color: var(--ink-2); }
 .prose a { color: var(--ink); }
 .prose-note { font-size: 14px; margin-top: 2.4em; }
+
+/* Thank-you page */
+.thanks .thanks-mark { width: clamp(120px, 16vw, 220px); margin-bottom: clamp(28px, 4vw, 48px); display: block; }
+.thanks h1 em { font-variation-settings: "SOFT" 0, "WONK" 0; font-variant-ligatures: none; }
+.thanks .lede { max-width: 32em; margin-top: 24px; }
+.hero-actions-plain { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 36px; }
