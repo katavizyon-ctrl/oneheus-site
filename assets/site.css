@@ -39,7 +39,9 @@ h1, h2, h3, .serif {
   font-weight: 400;
   font-optical-sizing: auto;
   font-variation-settings: "SOFT" 0, "WONK" 0;
-  letter-spacing: -.02em;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "dlig" 0, "calt" 0;
+  letter-spacing: 0;
   line-height: 1.08;
 }
 em { font-style: normal; }
@@ -141,7 +143,7 @@ a:hover .arrow { transform: translateX(4px); }
 .hero-text { grid-column: 1 / -1; }
 .hero-mark { grid-column: 9 / span 4; justify-self: end; width: 100%; max-width: 280px; color: var(--ink); margin-bottom: .9em; }
 .hero h1 { font-size: clamp(54px, 9.4vw, 152px); line-height: .96; letter-spacing: -.03em; }
-.hero h1 em { font-variation-settings: "SOFT" 0, "WONK" 0; font-variant-ligatures: none; letter-spacing: -.02em; }
+.hero h1 em { font-variation-settings: "SOFT" 0, "WONK" 0; font-variant-ligatures: none; letter-spacing: 0; }
 .hero-foot { display: grid; grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); align-items: end; margin-top: clamp(36px, 4vw, 56px); }
 .hero-sub { grid-column: 1 / span 6; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.5; color: var(--ink-2); }
 .hero-sub strong { color: var(--ink); font-weight: 500; }
