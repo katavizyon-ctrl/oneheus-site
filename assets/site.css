@@ -12,7 +12,7 @@
   --night-2: #A4A39D;
   --night-line: #2A2A28;
 
-  --display: "Fraunces", Georgia, "Times New Roman", serif;
+  --display: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --wordmark: "Fraunces", Georgia, serif;
   --sans: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -36,13 +36,11 @@ a { color: inherit; }
 
 h1, h2, h3, .serif {
   font-family: var(--display);
-  font-weight: 400;
-  font-optical-sizing: auto;
-  font-variation-settings: "SOFT" 50, "WONK" 0;
-  letter-spacing: -.015em;
-  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -.035em;
+  line-height: 1.04;
 }
-em { font-style: italic; }
+em { font-style: normal; }
 
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .skip { position: absolute; left: 12px; top: -80px; z-index: 99; background: var(--ink); color: var(--paper); padding: 10px 14px; text-decoration: none; }
@@ -243,7 +241,7 @@ a:hover .arrow { transform: translateX(4px); }
 .service h3 { font-size: clamp(28px, 2.6vw, 38px); margin-bottom: 14px; }
 .service p { color: var(--ink-2); margin-bottom: 22px; max-width: 24em; }
 .service li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 16px; }
-.services-close { margin-top: clamp(40px, 5vw, 64px); font-family: var(--display); font-style: italic; font-size: clamp(22px, 2vw, 28px); color: var(--ink); }
+.services-close { margin-top: clamp(40px, 5vw, 64px); font-family: var(--display); font-size: clamp(22px, 2vw, 28px); color: var(--ink); }
 @media (max-width: 900px) { .services { grid-template-columns: 1fr; row-gap: 48px; } }
 
 /* ---------- How it works ---------- */
