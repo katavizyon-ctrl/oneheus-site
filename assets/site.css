@@ -96,13 +96,35 @@ a:hover .arrow { transform: translateX(4px); }
   .nav .nav-link { display: none; }
 }
 
-/* Phone menu (button and panel are added by site.js) */
-.nav-toggle { display: none; font: 500 15px/1 var(--sans); color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; cursor: pointer; }
-.menu-panel { border-top: 1px solid var(--line); background: var(--paper); }
-.menu-panel a { display: block; padding: 18px var(--pad); font: 400 22px/1.2 var(--display); color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+/* Menu: full-screen, one list for every screen size (button and panel are added by site.js) */
+.nav-toggle { display: inline-flex; align-items: center; gap: 12px; font: 500 15px/1 var(--sans); color: var(--ink); background: none; border: 0; padding: 10px 4px; cursor: pointer; }
+.nt-lines { display: inline-grid; gap: 6px; width: 26px; }
+.nt-lines i { display: block; height: 1.5px; background: currentColor; transition: transform .3s ease; }
+.menu-open .nt-lines i:first-child { transform: translateY(3.75px) rotate(20deg); }
+.menu-open .nt-lines i:last-child { transform: translateY(-3.75px) rotate(-20deg); }
+.nav .nav-link { display: none; }
+.menu-panel { position: fixed; inset: 0; z-index: -1; padding: 120px var(--pad) 40px; background: var(--night); color: var(--night-ink); display: flex; flex-direction: column; justify-content: space-between; overflow-y: auto; }
 .menu-panel[hidden] { display: none; }
-@media (max-width: 720px) { .nav-toggle { display: inline-block; } .nav { gap: 10px; } }
-@media (min-width: 721px) { .menu-panel { display: none; } }
+.menu-panel ol { list-style: none; margin: 0; padding: 0; counter-reset: m; }
+.menu-panel li { counter-increment: m; border-top: 1px solid var(--night-line); }
+.menu-panel li:last-child { border-bottom: 1px solid var(--night-line); }
+.menu-panel li a { display: flex; align-items: baseline; gap: 22px; padding: clamp(10px, 1.6vw, 20px) 0; font: 400 clamp(38px, 7.4vw, 104px)/1.05 var(--display); letter-spacing: -.02em; color: var(--night-ink); text-decoration: none; transition: opacity .25s, padding-left .3s ease; }
+.menu-panel li a::before { content: "0" counter(m); font: 400 14px/1 var(--sans); letter-spacing: .04em; color: var(--night-2); min-width: 2ch; }
+.menu-panel ol:hover li a { opacity: .38; }
+.menu-panel ol li a:hover { opacity: 1; padding-left: 14px; }
+.menu-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin: 28px 0 0; font-size: 15px; color: var(--night-2); }
+.menu-foot a { color: var(--night-ink); text-decoration: none; border-bottom: 1px solid currentColor; }
+.menu-open { background: var(--night); border-bottom-color: var(--night-line); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.menu-open .lockup, .menu-open .nav-toggle { color: var(--night-ink); }
+.menu-open .nav .nav-cta { background: var(--night-ink); color: var(--night); }
+.menu-lock { overflow: hidden; }
+@media (prefers-reduced-motion: no-preference) {
+  .menu-panel:not([hidden]) li { animation: menuIn .5s cubic-bezier(.2,.7,.2,1) both; }
+  .menu-panel:not([hidden]) li:nth-child(2) { animation-delay: .04s; } .menu-panel:not([hidden]) li:nth-child(3) { animation-delay: .08s; }
+  .menu-panel:not([hidden]) li:nth-child(4) { animation-delay: .12s; } .menu-panel:not([hidden]) li:nth-child(5) { animation-delay: .16s; } .menu-panel:not([hidden]) li:nth-child(6) { animation-delay: .2s; }
+}
+@keyframes menuIn { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@media (max-width: 720px) { .nav { gap: 6px; } .nt-lines { width: 22px; } }
 
 /* ---------- Section rhythm ---------- */
 .section { padding-block: clamp(80px, 11vw, 168px); }

@@ -10,28 +10,33 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
-  // Phone menu: a Menu button that opens the same links in a panel (built here, so no-JS pages are unchanged)
+  // Menu: one big full-screen menu on every screen size (built here, so no-JS pages keep their plain links)
   var navEl = head && head.querySelector('.nav');
   if (navEl) {
-    var row = head.querySelector('.head-row');
+    var base = (navEl.querySelector('.nav-link').getAttribute('href').indexOf('index.html') === 0) ? 'index.html' : '';
+    var items = [['#work', 'Work'], ['#what-we-do', 'What we do'], ['#how', 'How we work'], ['#about', 'About'], ['#faq', 'Questions'], ['#connect', "Let’s connect"]];
     var toggle = document.createElement('button');
     toggle.type = 'button'; toggle.className = 'nav-toggle';
     toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', 'menu-panel');
-    toggle.textContent = 'Menu';
+    toggle.innerHTML = '<span class="nt-label">Menu</span><span class="nt-lines" aria-hidden="true"><i></i><i></i></span>';
     var panel = document.createElement('div');
     panel.id = 'menu-panel'; panel.className = 'menu-panel'; panel.hidden = true;
-    navEl.querySelectorAll('.nav-link').forEach(function (a) { panel.appendChild(a.cloneNode(true)); });
-    navEl.insertBefore(toggle, navEl.firstChild);
+    panel.innerHTML = '<nav aria-label="Sections"><ol>' + items.map(function (it) {
+      return '<li><a href="' + base + it[0] + '">' + it[1] + '</a></li>';
+    }).join('') + '</ol></nav><p class="menu-foot"><span>Independent creative studio</span><a href="mailto:oneheus@gmail.com">oneheus@gmail.com</a></p>';
+    navEl.insertBefore(toggle, navEl.querySelector('.nav-cta'));
     head.appendChild(panel);
+    var label = toggle.querySelector('.nt-label');
     var setMenu = function (open) {
       panel.hidden = !open;
+      head.classList.toggle('menu-open', open);
+      root.classList.toggle('menu-lock', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      toggle.textContent = open ? 'Close' : 'Menu';
+      label.textContent = open ? 'Close' : 'Menu';
     };
     toggle.addEventListener('click', function () { setMenu(panel.hidden); });
-    panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+    panel.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { setMenu(false); toggle.focus(); } });
-    window.addEventListener('resize', function () { if (window.innerWidth > 720) setMenu(false); });
   }
 
   // Reveal: sections rise in; the o and h meet when the film band is on screen
