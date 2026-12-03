@@ -2,7 +2,7 @@
 (function () {
   var root = document.documentElement;
   // Contact email: change it here only (fills every [data-email] link and the menu). TODO: hello@oneheus.com later.
-  var CONTACT_EMAIL = 'oneheus@gmail.com';
+  var CONTACT_EMAIL = 'hello@oneheus.com';
 
   // Header hairline once the page scrolls
   var head = document.querySelector('.site-head');
