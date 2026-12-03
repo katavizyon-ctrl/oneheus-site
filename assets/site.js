@@ -10,6 +10,30 @@
     window.addEventListener('scroll', onScroll, { passive: true });
   }
 
+  // Phone menu: a Menu button that opens the same links in a panel (built here, so no-JS pages are unchanged)
+  var navEl = head && head.querySelector('.nav');
+  if (navEl) {
+    var row = head.querySelector('.head-row');
+    var toggle = document.createElement('button');
+    toggle.type = 'button'; toggle.className = 'nav-toggle';
+    toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', 'menu-panel');
+    toggle.textContent = 'Menu';
+    var panel = document.createElement('div');
+    panel.id = 'menu-panel'; panel.className = 'menu-panel'; panel.hidden = true;
+    navEl.querySelectorAll('.nav-link').forEach(function (a) { panel.appendChild(a.cloneNode(true)); });
+    navEl.insertBefore(toggle, navEl.firstChild);
+    head.appendChild(panel);
+    var setMenu = function (open) {
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      toggle.textContent = open ? 'Close' : 'Menu';
+    };
+    toggle.addEventListener('click', function () { setMenu(panel.hidden); });
+    panel.addEventListener('click', function (e) { if (e.target.tagName === 'A') setMenu(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) { setMenu(false); toggle.focus(); } });
+    window.addEventListener('resize', function () { if (window.innerWidth > 720) setMenu(false); });
+  }
+
   // Reveal: sections rise in; the o and h meet when the film band is on screen
   var targets = document.querySelectorAll('.rise, .meet');
   if (root.classList.contains('motion') && 'IntersectionObserver' in window) {

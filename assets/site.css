@@ -96,6 +96,14 @@ a:hover .arrow { transform: translateX(4px); }
   .nav .nav-link { display: none; }
 }
 
+/* Phone menu (button and panel are added by site.js) */
+.nav-toggle { display: none; font: 500 15px/1 var(--sans); color: var(--ink); background: none; border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; cursor: pointer; }
+.menu-panel { border-top: 1px solid var(--line); background: var(--paper); }
+.menu-panel a { display: block; padding: 18px var(--pad); font: 400 22px/1.2 var(--display); color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line); }
+.menu-panel[hidden] { display: none; }
+@media (max-width: 720px) { .nav-toggle { display: inline-block; } .nav { gap: 10px; } }
+@media (min-width: 721px) { .menu-panel { display: none; } }
+
 /* ---------- Section rhythm ---------- */
 .section { padding-block: clamp(80px, 11vw, 168px); }
 .kicker { font: 500 14px/1.4 var(--sans); letter-spacing: .01em; color: var(--ink-2); margin-bottom: 22px; }
