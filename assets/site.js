@@ -14,7 +14,7 @@
   var navEl = head && head.querySelector('.nav');
   if (navEl) {
     var base = (navEl.querySelector('.nav-link').getAttribute('href').indexOf('index.html') === 0) ? 'index.html' : '';
-    var items = [['#work', 'Work'], ['#what-we-do', 'What we do'], ['#how', 'How we work'], ['#about', 'About'], ['#faq', 'Questions'], ['#connect', "Let’s connect"]];
+    var items = [['#work', 'Work'], ['#what-we-do', 'What we do'], ['#how', 'How we work'], ['#about', 'About'], ['#faq', 'FAQ'], ['#connect', "Let’s connect"]];
     var toggle = document.createElement('button');
     toggle.type = 'button'; toggle.className = 'nav-toggle';
     toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', 'menu-panel');
