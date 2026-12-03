@@ -390,3 +390,11 @@ a:hover .arrow { transform: translateX(4px); }
   .fig-pair, .sizes, .uses { grid-template-columns: 1fr; }
   .detail { aspect-ratio: 4 / 3; }
 }
+
+/* Plain text pages (privacy) */
+.prose { max-width: 40em; }
+.prose h2 { font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3vw, 32px); line-height: 1.15; margin: 2em 0 .5em; }
+.prose h2:first-child { margin-top: 0; }
+.prose p { margin: 0 0 1em; color: var(--ink-2); }
+.prose a { color: var(--ink); }
+.prose-note { font-size: 14px; margin-top: 2.4em; }

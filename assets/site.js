@@ -117,7 +117,23 @@
         form.reportValidity();
         return;
       }
-      note.textContent = 'Not sent: the form isn’t connected yet. Please email us at oneheus@gmail.com.';
+      var endpoint = form.getAttribute('data-endpoint');
+      if (!endpoint) {
+        note.textContent = 'Not sent: the form isn’t connected yet. Please email us at oneheus@gmail.com.';
+        return;
+      }
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true; note.textContent = 'Sending…';
+      fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          form.reset();
+          note.textContent = 'Thank you. We got your message and will reply by email.';
+        })
+        .catch(function () {
+          note.textContent = 'Not sent. Something went wrong. Please email us at oneheus@gmail.com.';
+        })
+        .then(function () { btn.disabled = false; });
     });
   }
 
