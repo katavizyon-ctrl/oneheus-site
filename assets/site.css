@@ -506,3 +506,25 @@ a:hover .arrow { transform: translateX(4px); }
   .hero h1 { font-size: min(54px, 13.2vw); }
   a[data-email] { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+/* ---------- Mobile v2: text cards stacked, film strip made obvious ---------- */
+.strip-nav { display: none; }
+@media (max-width: 900px) {
+  /* every card visible straight away: horizontal items never "intersect", so they must not wait for the reveal */
+  .film-grid .rise, .services .rise, .steps .rise { opacity: 1 !important; transform: none !important; }
+  .services, .steps {
+    display: grid; grid-template-columns: 1fr; gap: 0; row-gap: 0;
+    overflow: visible; scroll-snap-type: none;
+    margin-inline: 0; padding-inline: 0; padding-bottom: 0; margin-top: 32px;
+  }
+  .services > *, .steps > * { flex: none; }
+  .services > *, .steps > * { padding-block: 26px; }
+  .film-grid .film-item { flex-basis: 78%; }
+  .strip-nav {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    margin-top: 18px; color: var(--night-2); font: 500 13px/1.3 var(--sans);
+  }
+  .strip-dots { display: inline-flex; gap: 8px; }
+  .strip-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--night-line); transition: background .2s, transform .2s; }
+  .strip-dots i.on { background: var(--night-ink); transform: scale(1.25); }
+}

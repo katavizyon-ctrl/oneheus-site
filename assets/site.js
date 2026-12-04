@@ -116,6 +116,38 @@
     });
   }
 
+  // Mobile film strip: dots and a counter so people know there is more to swipe to
+  (function () {
+    var grid = document.querySelector('.film-grid');
+    if (!grid) return;
+    var items = grid.querySelectorAll('.film-item');
+    if (items.length < 2) return;
+    var bar = document.createElement('div');
+    bar.className = 'strip-nav';
+    bar.setAttribute('aria-hidden', 'true');
+    var dots = document.createElement('span');
+    dots.className = 'strip-dots';
+    var count = document.createElement('span');
+    count.className = 'strip-count';
+    items.forEach(function (_, i) {
+      var d = document.createElement('i');
+      if (i === 0) d.className = 'on';
+      dots.appendChild(d);
+    });
+    bar.appendChild(dots); bar.appendChild(count);
+    grid.parentNode.insertBefore(bar, grid.nextSibling);
+    function update() {
+      var step = items[1].offsetLeft - items[0].offsetLeft;
+      var i = Math.max(0, Math.min(items.length - 1, Math.round(grid.scrollLeft / step)));
+      if (grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 4) i = items.length - 1;
+      dots.querySelectorAll('i').forEach(function (d, k) { d.className = k === i ? 'on' : ''; });
+      count.textContent = (i + 1) + ' / ' + items.length + ' · swipe for more';
+    }
+    grid.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    update();
+  })();
+
   // Footer year
   document.querySelectorAll('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
