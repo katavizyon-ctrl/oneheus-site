@@ -259,7 +259,7 @@ a:hover .arrow { transform: translateX(4px); }
 .about-grid > div:first-child { grid-column: 1 / span 5; grid-row: span 2; }
 .about-grid .h2 { max-width: 9ch; }
 .about-body { grid-column: 7 / span 6; display: grid; gap: 1.1em; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.6; }
-.about-body { margin-top: calc(14px * 1.4 + 22px + .18em); }
+.about-body { margin-top: calc(14px * 1.4 + 22px + clamp(40px, 5.6vw, 84px) * .36); }
 .about-body p:first-child { color: var(--ink); }
 .about-body p { color: var(--ink-2); }
 .facts { grid-column: 7 / span 6; display: grid; grid-template-columns: max-content 1fr; column-gap: 28px; font-size: 16px; border-top: 1px solid var(--ink); }
