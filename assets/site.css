@@ -146,6 +146,7 @@ a:hover .arrow { transform: translateX(4px); }
 .hero-sub { grid-column: 1 / span 6; font-size: clamp(19px, 1.6vw, 23px); line-height: 1.5; color: var(--ink-2); }
 .hero-sub strong { color: var(--ink); font-weight: 500; display: block; margin-bottom: .6em; }
 .hero-sub .hero-beats { display: block; margin-top: 0; }
+.hero-sub .hero-turn { display: block; text-wrap: balance; }
 .hero-actions { grid-column: 8 / span 5; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: center; justify-content: flex-end; }
 .hero-link { font-size: 16px; color: var(--ink); text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 .hero-link:hover { opacity: .65; }
