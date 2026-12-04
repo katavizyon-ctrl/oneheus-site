@@ -125,7 +125,7 @@ a:hover .arrow { transform: translateX(4px); }
 @media (max-width: 720px) { .nav { gap: 6px; } .nt-lines { width: 22px; } }
 
 /* ---------- Section rhythm ---------- */
-.section { padding-block: clamp(80px, 11vw, 168px); }
+.section { padding-block: clamp(72px, 8.4vw, 120px); }
 .kicker { font: 500 14px/1.4 var(--sans); letter-spacing: .01em; color: var(--ink-2); margin-bottom: 22px; }
 .night .kicker { color: var(--night-2); }
 .h2 { font-size: clamp(40px, 5.6vw, 84px); max-width: 15ch; }
