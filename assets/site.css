@@ -528,3 +528,17 @@ a:hover .arrow { transform: translateX(4px); }
   .strip-dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--night-line); transition: background .2s, transform .2s; }
   .strip-dots i.on { background: var(--night-ink); transform: scale(1.25); }
 }
+
+/* ---------- Mobile v3: tighter rhythm between sections ---------- */
+@media (max-width: 720px) {
+  .section { padding-block: 44px; }
+  .chapter { padding-block: 40px; }
+  .work { padding-top: 44px; }
+  .work-head { margin-bottom: 28px; }
+  .services, .steps { margin-top: 28px; }
+  .services > *, .steps > * { padding-block: 20px; }
+  .step-no { margin-bottom: 14px; }
+  .films { margin-bottom: 36px; }
+  .about-grid { row-gap: 24px; }
+  .foot-small { margin-top: 36px; }
+}
