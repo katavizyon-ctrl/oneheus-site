@@ -644,23 +644,33 @@ a:hover .arrow { transform: translateX(4px); }
 @media (max-width: 900px) { #faq .faq-grid > .faq-head, #faq .faq-list { grid-column: 1 / -1; } }
 
 /* ---------- Contact: five-line headline, understated form ---------- */
-#connect .connect-intro { grid-column: 1 / span 8; }
-#connect .connect-grid { align-items: start; row-gap: 40px; }
-#connect .form { grid-column: 9 / span 4; grid-template-columns: 1fr; row-gap: 25px; }
-#connect .form-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 25px var(--gap); }
-#connect .form-foot { display: grid; gap: 25px; }
-#connect .ct { margin: 0; font-weight: 400; font-synthesis: none; letter-spacing: -.01em; max-width: none; text-wrap: wrap; }
+#connect .connect-grid { align-items: start; row-gap: 0; }
+#connect .ct { grid-column: 1 / -1; margin: 0; font-weight: 400; font-synthesis: none; letter-spacing: -.01em; max-width: none; text-wrap: wrap; }
+#connect .ct-p { margin: 0; }
 #connect .ct-s { display: block; margin: 0; }
 #connect .ct-a { font-size: clamp(22px, 2.64vw, 38px); line-height: 1.132; margin-bottom: clamp(5px, .56vw, 8px); color: #B9B7B2; }
-#connect .ct-b { font-size: clamp(32px, 3.68vw, 53px); line-height: 1.094; margin-bottom: clamp(20px, 2.08vw, 30px); color: #F5F2ED; }
+#connect .ct-b { font-size: clamp(32px, 3.68vw, 53px); line-height: 1.094; color: #F5F2ED; }
+#connect .connect-rule { grid-column: 1 / -1; height: 1px; background: #383836; margin: clamp(24px, 2.2vw, 32px) 0; }
+#connect .connect-copy { display: flex; flex-direction: column; justify-content: space-between; align-self: stretch; }
 #connect .ct-mid { font-family: var(--sans); font-weight: 500; letter-spacing: 0; font-size: clamp(16px, 1.944vw, 28px); line-height: clamp(21px, 2.7vw, 39px); margin-bottom: clamp(18px, 1.94vw, 28px); color: #D0CEC9; }
 #connect .ct-c { font-size: clamp(20px, 2.22vw, 32px); line-height: 1.156; margin-bottom: clamp(10px, 1.11vw, 16px); color: #B9B7B2; }
 #connect .ct-d { font-size: clamp(20px, 2.222vw, 32px); line-height: clamp(24px, 2.707vw, 39px); margin-bottom: clamp(22px, 2.22vw, 32px); color: #F5F2ED; }
-#connect .connect-intro .lede { margin: 0; max-width: none; font-size: clamp(18px, 1.46vw, 21px); line-height: 1.43; }
+#connect .connect-copy .lede { margin: 0; max-width: none; font-size: clamp(18px, 1.46vw, 21px); line-height: 1.43; }
+#connect .connect-email { margin: 24px 0 0; font-size: 18px; line-height: 1.39; }
+#connect .form { grid-template-columns: 1fr; row-gap: 25px; }
+#connect .form-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 25px var(--gap); }
+#connect .form-foot { display: grid; gap: 25px; }
+@media (min-width: 1280px) {
+  #connect .connect-grid { grid-template-columns: minmax(0, 1fr) clamp(340px, 29.2vw, 420px); grid-template-rows: auto auto auto auto; }
+  #connect .connect-copy { grid-column: 1; grid-row: 3; }
+  #connect .connect-email { grid-column: 1; grid-row: 4; margin: 0; align-self: baseline; }
+  #connect .form { grid-column: 2; grid-row: 3 / span 2; grid-template-rows: subgrid; }
+  #connect .form-foot { align-self: baseline; }
+}
+@media (max-width: 1279px) { #connect .connect-copy, #connect .form, #connect .connect-email { grid-column: 1 / -1; } #connect .connect-email { margin-bottom: 32px; } #connect .form-fields { grid-template-columns: 1fr; } }
 #connect .lede-1, #connect .lede-2 { display: block; margin: 0; }
 #connect .lede-1 { font-weight: 500; color: #D0CEC9; }
 #connect .lede-2 { font-weight: 400; color: #B9B7B2; }
-#connect .connect-email { margin: 24px 0 0; font-size: 18px; line-height: 1.39; }
 #connect .field { gap: 8px; }
 #connect .field label { font-size: 16px; font-weight: 500; color: #D0CEC9; }
 #connect .field label span { opacity: 1; color: #999994; font-weight: 400; }
@@ -676,5 +686,3 @@ a:hover .arrow { transform: translateX(4px); }
 #connect .btn-solid:disabled { opacity: .55; cursor: not-allowed; }
 #connect .btn-arrow { display: inline-block; transition: transform .2s; }
 #connect .btn-solid:hover .btn-arrow { transform: translateX(3px); }
-@media (max-width: 1279px) { #connect .connect-grid { row-gap: 32px; } #connect .connect-intro, #connect .form { grid-column: 1 / -1; } #connect .form-fields { grid-template-columns: 1fr; } }
-@media (min-width: 1280px) { #connect .connect-grid { grid-template-columns: minmax(0, 1fr) clamp(340px, 29.2vw, 420px); } #connect .connect-intro { grid-column: 1; } #connect .form { grid-column: 2; } }
