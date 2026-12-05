@@ -660,7 +660,7 @@ a:hover .arrow { transform: translateX(4px); }
 #connect .ct-b { font-size: clamp(32px, 3.68vw, 53px); color: #F5F2ED; margin-top: .04em; }
 #connect .ct-mid { font-family: var(--sans); font-weight: 400; letter-spacing: 0; font-size: clamp(17px, 2.08vw, 30px); line-height: 1.25; color: #B9B7B2; margin: clamp(20px, 2.08vw, 30px) 0 0; }
 #connect .ct-c { font-size: clamp(20px, 2.22vw, 32px); color: #B9B7B2; margin-top: clamp(20px, 1.94vw, 28px); text-wrap: balance; }
-#connect .ct-d { font-size: clamp(21px, 2.36vw, 34px); color: #F5F2ED; margin-top: .04em; text-wrap: balance; }
+#connect .ct-d { font-size: clamp(21px, 2.36vw, 34px); color: #F5F2ED; margin-top: .22em; text-wrap: balance; }
 #connect .connect-intro .lede { margin-top: clamp(24px, 2.22vw, 32px); font-size: clamp(18px, 1.46vw, 21px); }
 #connect .field { gap: 8px; }
 #connect .field label { font-size: 16px; font-weight: 500; color: #D0CEC9; }
