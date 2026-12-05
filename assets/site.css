@@ -186,7 +186,7 @@ a:hover .arrow { transform: translateX(4px); }
 }
 
 /* ---------- Work ---------- */
-.work { padding-top: clamp(64px, 7vw, 104px); }
+.work { padding-top: clamp(22px, 2.4vw, 34px); }
 .work-head { display: block; margin-bottom: clamp(36px, 4.5vw, 64px); }
 .work-head .h2 { grid-column: 1 / span 7; }
 .work-head .lede { margin: clamp(16px, 1.6vw, 22px) 0 0; max-width: 36em; color: #B9B7B2; }
@@ -557,7 +557,7 @@ a:hover .arrow { transform: translateX(4px); }
 @media (max-width: 720px) {
   .section { padding-block: 44px; }
   .chapter { padding-block: 40px; }
-  .work { padding-top: 44px; }
+  .work { padding-top: 6px; }
   .work-head { margin-bottom: 28px; }
   .services, .steps { margin-top: 28px; }
   .services > *, .steps > * { padding-block: 20px; }
@@ -566,3 +566,9 @@ a:hover .arrow { transform: translateX(4px); }
   .about-grid { row-gap: 24px; }
   .foot-small { margin-top: 36px; }
 }
+
+/* Signature divider between The First Ad and Selected work */
+.sig-divider { display: flex; align-items: center; gap: 24px; margin-top: clamp(18px, 3.5vw, 51px); }
+.sig-line { flex: 1 1 0; height: 1px; background: #383836; }
+.sig-mark { flex: none; width: 32px; height: auto; aspect-ratio: 506 / 298; color: #777773; fill: currentColor; }
+@media (max-width: 540px) { .sig-divider { margin-top: 30px; } }
