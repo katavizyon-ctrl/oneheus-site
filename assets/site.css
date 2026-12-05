@@ -606,3 +606,25 @@ a:hover .arrow { transform: translateX(4px); }
   #how .steps { grid-template-rows: auto auto auto 1fr; }
   #how .step { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
 }
+
+/* ---------- About: statement left, studio introduction right, shared baseline row ---------- */
+#about .about-grid { grid-template-columns: repeat(12, 1fr); column-gap: var(--gap); row-gap: 0; }
+#about .ab-kicker { grid-column: 1 / -1; grid-row: 1; margin: 0 0 clamp(14px, 1.6vw, 22px); }
+#about .ab-statement { grid-column: 1 / span 7; grid-row: 2; align-self: start; margin: 0; font-size: clamp(30px, 4.3vw, 62px); line-height: 1.08; max-width: none; text-wrap: wrap; }
+#about .ab-statement span { display: block; }
+#about .ab-1 { font-size: .8em; color: #444444; }
+#about .ab-2 { color: #111110; margin-top: .06em; }
+#about .ab-3 { grid-column: 1 / span 7; grid-row: 3; align-self: baseline; margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(20px, 2.58vw, 37px); line-height: 1.15; color: #666666; max-width: none; }
+#about .ab-body { grid-column: 8 / span 5; grid-row: 2; align-self: start; display: block; font-size: clamp(17px, 1.3vw, 19px); line-height: 1.6; }
+#about .ab-intro { margin: 0; max-width: none; font-size: clamp(18px, 1.5vw, 22px); font-weight: 600; line-height: 1.35; color: #111110; }
+
+#about .ab-copy { margin: clamp(12px, 1.2vw, 18px) 0 0; max-width: 30em; font-weight: 400; color: #555555; }
+#about .ab-close { grid-column: 8 / span 5; grid-row: 3; align-self: baseline; margin: clamp(14px, 1.4vw, 20px) 0 0; max-width: none; font-size: clamp(17px, 1.3vw, 19px); font-weight: 500; line-height: 1.6; color: #444444; }
+@media (max-width: 900px) {
+  #about .about-grid { display: block; }
+  #about .ab-kicker { margin-bottom: 14px; }
+  #about .ab-3 { margin-top: 14px; }
+  #about .ab-body { margin-top: 28px; }
+  #about .ab-br { display: none; }
+  #about .ab-close { margin-top: 14px; }
+}
