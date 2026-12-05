@@ -564,3 +564,8 @@ a:hover .arrow { transform: translateX(4px); }
   .about-grid { row-gap: 24px; }
   .foot-small { margin-top: 36px; }
 }
+
+/* Featured film: extra black either side, added to the normal page margin (about 160px desktop, 80px tablet, 28px phone) */
+.film-band .wrap { padding-inline: calc(var(--pad) + 56px); }
+@media (max-width: 1199px) { .film-band .wrap { padding-inline: calc(var(--pad) + 29px); } }
+@media (max-width: 720px) { .film-band .wrap { padding-inline: calc(var(--pad) + 8px); } }
