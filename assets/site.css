@@ -656,14 +656,13 @@ a:hover .arrow { transform: translateX(4px); }
 #connect .form-foot { display: grid; gap: 25px; }
 @media (min-width: 1280px) {
   #connect .connect-grid { grid-template-columns: minmax(0, 1fr) clamp(340px, 29.2vw, 420px); grid-template-rows: auto auto auto auto auto auto auto; }
-  #connect .connect-copy { grid-column: 1; grid-row: 4 / span 3; align-self: baseline; }
+  #connect .connect-copy { grid-column: 1; grid-row: 4 / span 3; align-self: start; padding-top: calc(97.76px - .958 * clamp(17px, 1.806vw, 26px)); }
   #connect .connect-email { grid-column: 1; grid-row: 7; margin: 0; align-self: baseline; }
   #connect .form { grid-column: 2; grid-row: 3 / span 5; grid-template-rows: subgrid; }
   #connect .form { grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
   #connect .form-fields { display: contents; }
   #connect .form-foot { grid-column: 1 / -1; }
   #connect .form-foot { align-self: baseline; }
-  #connect .form-fields .field:not(.field-wide) { align-self: baseline; }
 }
 @media (max-width: 1279px) { #connect .connect-copy, #connect .form, #connect .connect-email { grid-column: 1 / -1; } #connect .connect-email { margin-bottom: 32px; } #connect .form-fields { grid-template-columns: 1fr; } }
 #connect .field { gap: 8px; }
