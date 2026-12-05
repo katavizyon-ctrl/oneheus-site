@@ -466,10 +466,12 @@ a:hover .arrow { transform: translateX(4px); }
 .hero-film-caption .film-caption-title { font-family: var(--display); font-size: 17px; color: var(--night-ink); }
 
 /* Hero film claim */
-.hero-film-claim { margin: 0; padding: clamp(20px, 2.4vw, 32px) 0 0; font-family: var(--display); font-weight: 400; font-size: clamp(20px, 2.2vw, 30px); line-height: 1.25; }
+.hero-film-claim { margin: 0; padding: clamp(20px, 2.4vw, 32px) 0 0; font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.25; }
 .hero-film-claim span { display: block; }
 .hero-film-claim .claim-1 { color: #B9B7B2; }
-.hero-film-claim .claim-2 { font-size: 1.35em; color: #F5F2ED; margin-top: .3em; }
+.hero-film-claim .claim-2 { font-size: 36px; color: #F5F2ED; margin-top: .3em; }
+@media (max-width: 1199px) { .hero-film-claim { font-size: 22px; } .hero-film-claim .claim-2 { font-size: 30px; } }
+@media (max-width: 720px) { .hero-film-claim { font-size: 16px; } .hero-film-claim .claim-2 { font-size: 24px; } }
 
 /* Mobile: films as a swipeable strip, tighter section rhythm */
 @media (max-width: 900px) {
