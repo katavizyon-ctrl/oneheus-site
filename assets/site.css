@@ -656,7 +656,7 @@ a:hover .arrow { transform: translateX(4px); }
 #connect .form-foot { display: grid; gap: 25px; }
 @media (min-width: 1280px) {
   #connect .connect-grid { grid-template-columns: minmax(0, 1fr) clamp(340px, 29.2vw, 420px); grid-template-rows: auto auto auto auto auto auto auto; }
-  #connect .connect-copy { grid-column: 1; grid-row: 4 / span 3; align-self: start; padding-top: calc(97.76px - .958 * clamp(17px, 2.083vw, 30px)); }
+  #connect .connect-copy { grid-column: 1; grid-row: 4 / span 3; align-self: start; padding-top: calc(86.76px - .958 * clamp(17px, 2.222vw, 32px)); }
   #connect .connect-email { grid-column: 1; grid-row: 7; margin: 0; align-self: baseline; }
   #connect .form { grid-column: 2; grid-row: 3 / span 5; grid-template-rows: subgrid; }
   #connect .form { grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
@@ -694,8 +694,12 @@ a:hover .arrow { transform: translateX(4px); }
 #connect .cg-3 .cl-a { color: #D0CEC9; }
 #connect .cg-3 .cl-b { color: #F5F2ED; }
 @media (min-width: 1280px) {
-  #connect .cg-1 { font-size: clamp(17px, 2.083vw, 30px); }
-  #connect .cg-2 .cl-a { font-size: clamp(22px, 2.5vw, 36px); }
-  #connect .cg-2 .cl-b { font-size: clamp(25px, 2.917vw, 42px); }
-  #connect .cg-3 { font-size: clamp(16px, 1.944vw, 28px); }
+  #connect .connect-copy { gap: 0; }
+  #connect .cg-2 { margin-top: clamp(22px, 2.083vw, 30px); }
+  #connect .cg-3 { margin-top: clamp(28px, 2.639vw, 38px); }
+  #connect .cl + .cl { margin-top: 4px; }
+  #connect .cg-1 { font-size: clamp(17px, 2.222vw, 32px); }
+  #connect .cg-2 .cl-a { font-size: clamp(22px, 3.194vw, 46px); }
+  #connect .cg-2 .cl-b { font-size: clamp(25px, 3.125vw, 45px); }
+  #connect .cg-3 { font-size: clamp(16px, 2.292vw, 33px); }
 }
