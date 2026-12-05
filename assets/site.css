@@ -628,3 +628,17 @@ a:hover .arrow { transform: translateX(4px); }
   #about .ab-br { display: none; }
   #about .ab-close { margin-top: 14px; }
 }
+
+/* ---------- FAQ: two-line headline, wider question column, compact accordion ---------- */
+#faq .faq-grid > .faq-head { grid-column: 1 / span 5; }
+#faq .faq-list { grid-column: 6 / span 7; margin-top: 0; }
+#faq .faq-title { margin: 0; font-size: clamp(30px, 3.5vw, 50px); line-height: 1.08; max-width: none; text-wrap: wrap; }
+#faq .faq-title span { display: block; }
+#faq .fq-1 { font-size: .8em; color: #444444; }
+#faq .fq-2 { color: #111110; margin-top: .06em; }
+#faq .faq-lede { margin: clamp(14px, 1.4vw, 20px) 0 0; font-size: clamp(17px, 1.3vw, 19px); font-weight: 400; color: #666666; max-width: 22em; }
+#faq .faq-list summary { padding: 18px 0; align-items: flex-start; }
+#faq .faq-list summary::after { flex: none; margin-left: auto; line-height: 1.1; }
+#faq .faq-list details p { padding: 0 0 22px; color: #555555; font-weight: 400; max-width: 38em; }
+#faq .faq-list details p strong { font-weight: 600; color: #252525; }
+@media (max-width: 900px) { #faq .faq-grid > .faq-head, #faq .faq-list { grid-column: 1 / -1; } }
