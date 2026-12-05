@@ -703,3 +703,11 @@ a:hover .arrow { transform: translateX(4px); }
   #connect .cg-2 .cl-b { font-size: clamp(25px, 3.125vw, 45px); }
   #connect .cg-3 { font-size: clamp(16px, 2.292vw, 33px); }
 }
+
+/* Anchor offset: keep the Selected work heading clear of the sticky header */
+#work { scroll-margin-top: 86px; }
+#how, #services, #about, #faq, #connect { scroll-margin-top: max(0px, calc(101px - clamp(72px, 8.4vw, 120px))); }
+@media (max-width: 720px) {
+  #how, #services, #about, #faq, #connect { scroll-margin-top: 45px; }
+  #work { scroll-margin-top: 83px; }
+}
