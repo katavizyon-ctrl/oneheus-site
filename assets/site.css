@@ -126,6 +126,7 @@ a:hover .arrow { transform: translateX(4px); }
 
 /* ---------- Section rhythm ---------- */
 .section { padding-block: clamp(72px, 8.4vw, 120px); }
+
 .kicker { font: 500 14px/1.4 var(--sans); letter-spacing: .01em; color: var(--ink-2); margin-bottom: 22px; }
 .night .kicker { color: var(--night-2); }
 .h2 { font-size: clamp(40px, 5.6vw, 84px); max-width: 15ch; }
@@ -249,7 +250,8 @@ a:hover .arrow { transform: translateX(4px); }
 @media (max-width: 900px) { .services { grid-template-columns: 1fr; row-gap: 48px; } }
 
 /* ---------- How it works ---------- */
-.how { background: #F5F4F1; }
+/* light sections alternate white / cream: why white, services cream, how white, about cream, faq white */
+#services, #about { background: #EFEBE4; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gap); margin-top: clamp(48px, 6vw, 88px); counter-reset: step; }
 .step-no { display: block; font-family: var(--display); font-size: clamp(64px, 7vw, 112px); line-height: 1; letter-spacing: -.04em; color: var(--ink); margin-bottom: 26px; font-variation-settings: "SOFT" 100; }
 .step h3 { font-size: clamp(26px, 2.4vw, 34px); margin-bottom: 12px; }
