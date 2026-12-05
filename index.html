@@ -334,12 +334,13 @@
   <section class="night section" id="connect" aria-labelledby="connect-title">
     <div class="wrap connect-grid">
       <div class="connect-intro">
-        <h2 class="ct rise" id="connect-title"><span class="ct-s ct-a">Let's talk about</span> <span class="ct-s ct-b">your business.</span> <span class="ct-s ct-mid">Together, we'll imagine what's possible.</span> <span class="ct-s ct-c">Then we'll create something</span> <span class="ct-s ct-d">worth talking about.</span></h2>
-        <p class="lede rise">You don't need a finished brief. A conversation is a good place to start.</p>
-        <!-- TODO: switch to hello@oneheus.com later. Change CONTACT_EMAIL in assets/site.js; it fills every [data-email] link. The address written here is only the no-JavaScript fallback. -->
-        <p class="connect-email rise">Prefer email? <a href="mailto:hello@oneheus.com" data-email>hello@oneheus.com</a></p>
+        <h2 class="ct rise" id="connect-title"><span class="ct-s ct-a">Let's talk about</span> <span class="ct-s ct-b">your business.</span> <span class="ct-s ct-mid">Together, we'll imagine what's possible.</span> <span class="ct-s ct-c">Then we'll turn your difference into something</span> <span class="ct-s ct-d">people can see, feel, and remember.</span></h2>
+        <p class="lede rise"><span class="lede-1">You don't need to have it all figured out.</span> <span class="lede-2">A conversation is a good place to start.</span></p>
       </div>
+      <!-- TODO: switch to hello@oneheus.com later. Change CONTACT_EMAIL in assets/site.js; it fills every [data-email] link. The address written here is only the no-JavaScript fallback. -->
+      <p class="connect-email rise">Prefer email? <a href="mailto:hello@oneheus.com" data-email>hello@oneheus.com</a></p>
       <form class="form rise" id="connect-form" action="https://formspree.io/f/mjyrbvla" method="POST" data-endpoint="https://formspree.io/f/mjyrbvla" novalidate>
+        <div class="form-fields">
         <p class="form-req field-wide"><span aria-hidden="true">*</span> Required</p>
         <div class="field">
           <label for="f-email">Email <span class="req" aria-hidden="true">*</span></label>
@@ -358,11 +359,14 @@
           <input id="f-business" name="business" type="text" autocomplete="organization">
         </div>
         <div class="hp" aria-hidden="true"><label for="f-company">Leave this empty</label><input id="f-company" name="_gotcha" type="text" tabindex="-1" autocomplete="off"></div>
+        </div>
+        <div class="form-foot">
         <div class="form-end">
           <button class="btn btn-solid" type="submit">Send your message <span class="btn-arrow" aria-hidden="true">→</span></button>
           <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
         </div>
         <p class="privacy">We use what you send only to reply to you. Nothing is added to a mailing list. <a href="privacy.html">Privacy</a></p>
+        </div>
       </form>
     </div>
   </section>
