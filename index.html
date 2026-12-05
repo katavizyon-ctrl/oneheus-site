@@ -83,15 +83,17 @@
   <!-- Hero film (21:9). TO SWAP THE FILM: change the poster and <source> below, the aria-label and the caption.
        Not autoplay. preload="metadata" only on this one video. -->
   <section class="film-band night" aria-label="Featured film: The First Ad">
-    <div class="film-frame film-media hero-film hero-film--wide">
-      <video controls muted playsinline preload="metadata" poster="assets/work/ad-1st-poster.jpg" width="1280" height="720"
-             aria-label="Film: The First Ad, 0:15.">
-        <source src="assets/work/ad-1st.mp4" type="video/mp4">
-      </video>
-      <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
+    <div class="wrap">
+      <div class="film-frame film-media hero-film hero-film--wide">
+        <video controls muted playsinline preload="metadata" poster="assets/work/ad-1st-poster.jpg" width="1280" height="720"
+               aria-label="Film: The First Ad, 0:15.">
+          <source src="assets/work/ad-1st.mp4" type="video/mp4">
+        </video>
+        <button class="film-sound" type="button" aria-pressed="false">Play with sound</button>
+      </div>
+      <p class="hero-film-claim"><span class="claim-1">We made this ad for ourselves.</span><span class="claim-2">Imagine what we'd make for you.</span></p>
+      <p class="hero-film-caption"><span><span class="film-caption-title">The First Ad</span> · 0:15</span><span>Studio original</span></p>
     </div>
-    <p class="hero-film-claim"><strong>We made this ad for ourselves.</strong> Imagine what we'd make for you.</p>
-    <p class="hero-film-caption"><span><span class="film-caption-title">The First Ad</span> · 0:15</span><span>Own-brand · Made with AI</span></p>
   </section>
 
   <!-- ============ 2. Work ============ -->
