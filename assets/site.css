@@ -251,6 +251,7 @@ a:hover .arrow { transform: translateX(4px); }
 .services { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gap); margin-top: clamp(48px, 6vw, 88px); }
 .service { border-top: 1px solid var(--ink); padding-top: 24px; }
 .service h3 { font-size: clamp(28px, 2.6vw, 38px); margin-bottom: 14px; }
+#why .service h3 { font-size: clamp(22px, 2.3vw, 34px); line-height: 1.1; text-wrap: wrap; }
 .service p { color: var(--ink-2); margin-bottom: 22px; max-width: 24em; }
 .service li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 16px; }
 .service .bullets { list-style: none; margin: 0; padding: 0; }
