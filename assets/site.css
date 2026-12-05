@@ -655,11 +655,15 @@ a:hover .arrow { transform: translateX(4px); }
 #connect .form-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 25px var(--gap); }
 #connect .form-foot { display: grid; gap: 25px; }
 @media (min-width: 1280px) {
-  #connect .connect-grid { grid-template-columns: minmax(0, 1fr) clamp(340px, 29.2vw, 420px); grid-template-rows: auto auto auto auto; }
-  #connect .connect-copy { grid-column: 1; grid-row: 3; }
-  #connect .connect-email { grid-column: 1; grid-row: 4; margin: 0; align-self: baseline; }
-  #connect .form { grid-column: 2; grid-row: 3 / span 2; grid-template-rows: subgrid; }
+  #connect .connect-grid { grid-template-columns: minmax(0, 1fr) clamp(340px, 29.2vw, 420px); grid-template-rows: auto auto auto auto auto auto auto; }
+  #connect .connect-copy { grid-column: 1; grid-row: 4 / span 3; align-self: baseline; }
+  #connect .connect-email { grid-column: 1; grid-row: 7; margin: 0; align-self: baseline; }
+  #connect .form { grid-column: 2; grid-row: 3 / span 5; grid-template-rows: subgrid; }
+  #connect .form { grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
+  #connect .form-fields { display: contents; }
+  #connect .form-foot { grid-column: 1 / -1; }
   #connect .form-foot { align-self: baseline; }
+  #connect .form-fields .field:not(.field-wide) { align-self: baseline; }
 }
 @media (max-width: 1279px) { #connect .connect-copy, #connect .form, #connect .connect-email { grid-column: 1 / -1; } #connect .connect-email { margin-bottom: 32px; } #connect .form-fields { grid-template-columns: 1fr; } }
 #connect .field { gap: 8px; }
@@ -679,7 +683,7 @@ a:hover .arrow { transform: translateX(4px); }
 #connect .btn-solid:hover .btn-arrow { transform: translateX(3px); }
 
 /* Contact lower-left copy: three groups */
-#connect .connect-copy { display: flex; flex-direction: column; gap: clamp(28px, 2.78vw, 40px); align-self: start; }
+#connect .connect-copy { display: flex; flex-direction: column; gap: clamp(28px, 2.78vw, 40px); }
 #connect .cg { margin: 0; }
 #connect .cl { display: block; margin: 0; letter-spacing: 0; }
 #connect .cl + .cl { margin-top: 6px; }
@@ -690,4 +694,3 @@ a:hover .arrow { transform: translateX(4px); }
 #connect .cg-3 { font-family: var(--sans); font-weight: 400; font-size: clamp(16px, 1.667vw, 24px); line-height: 1.25; }
 #connect .cg-3 .cl-a { color: #D0CEC9; }
 #connect .cg-3 .cl-b { color: #F5F2ED; }
-@media (min-width: 1280px) { #connect .connect-copy { padding-top: calc(65.6px - .958 * clamp(17px, 1.806vw, 26px)); } }
