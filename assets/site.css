@@ -246,6 +246,10 @@ a:hover .arrow { transform: translateX(4px); }
 .service h3 { font-size: clamp(28px, 2.6vw, 38px); margin-bottom: 14px; }
 .service p { color: var(--ink-2); margin-bottom: 22px; max-width: 24em; }
 .service li { padding: 9px 0; border-top: 1px solid var(--line); font-size: 16px; }
+.service .bullets { list-style: none; margin: 0; padding: 0; }
+.service .bullets li { position: relative; padding: 0 0 0 1.1em; margin: 0 0 16px; border: 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); max-width: 26em; }
+.service .bullets li:last-child { margin-bottom: 0; }
+.service .bullets li::before { content: ""; position: absolute; left: 0; top: .68em; width: 4px; height: 4px; border-radius: 50%; background: currentColor; }
 .services-close { margin-top: clamp(40px, 5vw, 64px); font-family: var(--display); font-size: clamp(22px, 2vw, 28px); color: var(--ink); }
 @media (max-width: 900px) { .services { grid-template-columns: 1fr; row-gap: 48px; } }
 
