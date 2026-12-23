@@ -64,6 +64,25 @@
     });
   });
 
+  // Behind the name: each click plays the brand name once, from the start. Never together with a film.
+  var say = document.querySelector('.bn-say');
+  if (say && window.Audio) {
+    var clip = new Audio();
+    var idle = function () { say.classList.remove('is-playing'); };
+    clip.preload = 'none';
+    clip.src = 'assets/oneheus-pronunciation.mp3';
+    clip.addEventListener('playing', function () { say.classList.add('is-playing'); });
+    ['pause', 'ended', 'error'].forEach(function (n) { clip.addEventListener(n, idle); });
+    films.forEach(function (v) { v.addEventListener('play', function () { clip.pause(); }); });
+    say.addEventListener('click', function () {
+      films.forEach(function (v) { v.pause(); });
+      if (clip.error) clip.load();
+      clip.currentTime = 0;
+      clip.play().catch(idle);
+    });
+    say.hidden = false;
+  }
+
   // Contact email: one constant at the top of this file
   document.querySelectorAll('[data-email]').forEach(function (a) {
     a.textContent = CONTACT_EMAIL;
