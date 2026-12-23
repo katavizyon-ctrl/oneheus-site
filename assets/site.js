@@ -56,27 +56,12 @@
     targets.forEach(function (t) { t.classList.add('in', 'met'); });
   }
 
-  // Films: no autoplay. Native controls stay on; a poster shows until someone presses play.
-  // "Play with sound" restarts that film with sound. Starting one film pauses the others.
+  // Films: no autoplay. Native controls play each film with sound; starting one film pauses the others.
   var films = Array.prototype.slice.call(document.querySelectorAll('.film-media video'));
-  var setSound = function (video, on) {
-    video.muted = !on;
-    var b = video.parentNode.querySelector('.film-sound');
-    if (!b) return;
-    b.setAttribute('aria-pressed', on ? 'true' : 'false');
-    b.textContent = on ? 'Sound off' : 'Play with sound';
-  };
   films.forEach(function (v) {
-    var btn = v.parentNode.querySelector('.film-sound');
-    if (btn) btn.addEventListener('click', function () {
-      var on = v.muted;
-      setSound(v, on);
-      if (on) { v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-    });
     v.addEventListener('play', function () {
-      films.forEach(function (o) { if (o !== v) { o.pause(); setSound(o, false); } });
+      films.forEach(function (o) { if (o !== v) o.pause(); });
     });
-    v.addEventListener('volumechange', function () { setSound(v, !v.muted); });
   });
 
   // Contact email: one constant at the top of this file
