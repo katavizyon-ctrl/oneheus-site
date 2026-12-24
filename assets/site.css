@@ -783,12 +783,19 @@ a:hover .arrow { transform: translateX(4px); }
 .thanks h1 em { display: block; }
 .site-foot { padding-block: clamp(56px, 5.6vw, 80px) calc(32px + env(safe-area-inset-bottom)); }
 .foot-nav a { color: #D0CEC9; }
-.foot-small { margin-top: clamp(40px, 4vw, 56px); align-items: baseline; }
-.foot-small > a[data-email] { font-size: 20px; font-weight: 500; }
+.foot-grid { row-gap: 0; }
+.foot-mark { grid-row: 1; }
+.foot-nav { grid-row: 1; }
+.foot-mail { grid-column: 1 / span 5; grid-row: 2; justify-self: start; margin-top: 20px; font-size: 20px; font-weight: 500; color: var(--night-ink); text-decoration: none; }
+.foot-mail:hover { text-decoration: underline; text-underline-offset: 3px; }
+.foot-small { margin-top: calc(clamp(40px, 4vw, 56px) - 41px); justify-content: flex-end; }
+@media (max-width: 1023px) { .foot-mail { margin-top: 12px; } .foot-small { margin-top: 5px; } }
 @media (max-width: 720px) {
   .site-foot { padding-block: 40px calc(24px + env(safe-area-inset-bottom)); }
   .foot-grid { row-gap: 28px; }
-  .foot-small { margin-top: 20px; gap: 4px 24px; }
+  .foot-mark, .foot-mail, .foot-nav { grid-column: 1 / -1; grid-row: auto; }
+  .foot-mail { margin-block: -12px; }
+  .foot-small { margin-top: 20px; justify-content: flex-start; }
 }
 
 /* ==== Edit mode changes (written by the preview editor) ==== */
@@ -824,6 +831,10 @@ a:hover .arrow { transform: translateX(4px); }
   .ab-3 { font-size: calc((clamp(20px, 2.58vw, 37px)) * 0.9) !important; margin-top: calc(0px + -2px) !important; }
   .ab-1 { margin-top: calc(0px + 23px) !important; }
   #why-title > span:nth-of-type(2) { margin-top: calc(0.22em + 9px) !important; }
+  .privacy { font-size: calc((14px) * 0.76) !important; }
+  .foot-small > span:nth-of-type(1) { font-size: calc((1em) * 0.83) !important; }
+  .bn-word { font-size: calc((clamp(28px, 2.9vw, 42px)) * 1.09) !important; }
+  .bn-ipa { font-size: calc((17px) * 1.02) !important; }
 }
 @media (max-width: 900px) {
   .hero-sub > strong:nth-of-type(1) { margin-top: calc(0px + -10px) !important; font-size: calc((min(15px, 4.1vw)) * 0.8) !important; }
