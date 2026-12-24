@@ -447,7 +447,6 @@ a:hover .arrow { transform: translateX(4px); }
 .project-row .project-link { justify-self: end; align-self: baseline; white-space: nowrap; }
 .project-row:hover .project-link { opacity: .8; }
 @media (max-width: 900px) { .project-row { grid-template-columns: 1fr; } .project-row .project-link { justify-self: start; } }
-.service-eg { display: inline-block; font-weight: 500; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; }
 .form-req, .field label .req { font-size: 14px; color: var(--night-2); }
 .field label .req { opacity: 1; }
 .work-head .h2 { max-width: none; }
@@ -519,7 +518,7 @@ a:hover .arrow { transform: translateX(4px); }
   .nav-toggle { min-height: 44px; padding: 12px 8px; }
   .nav-cta { min-height: 44px; display: inline-flex; align-items: center; }
   .film-sound { min-height: 44px; padding-inline: 18px; }
-  .hero-link, .service-eg, .project-link, .foot-nav a, .foot-small a, .prose a, .form a[href] {
+  .hero-link, .project-link, .foot-nav a, .foot-small a, .prose a, .form a[href] {
     display: inline-flex; align-items: center; min-height: 44px;
   }
   .foot-nav { gap: 0 24px; }
@@ -585,8 +584,6 @@ a:hover .arrow { transform: translateX(4px); }
 .svc-group { margin: 0 0 18px; max-width: none; font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--ink); }
 .svc-group span { display: block; }
 .service .svc-desc { margin: 0; font-size: 16px; line-height: 1.55; color: var(--ink-2); max-width: 26em; }
-#services .service .service-links { margin: auto 0 0; padding-top: 28px; max-width: none; color: var(--ink); font-size: 16px; line-height: 1.5; }
-#services .service .service-links .sep { margin: 0 .35em; color: var(--ink-2); }
 
 /* ---------- How it works: two-line headline, aligned steps ---------- */
 #how .how-title { max-width: none; text-wrap: wrap; font-size: clamp(34px, 5.6vw, 84px); line-height: 1.04; margin: 0; }
@@ -812,6 +809,13 @@ a:hover .arrow { transform: translateX(4px); }
 /* Below 1334px the footer monogram shrinks (18vw): keep the email centred under it */
 @media (min-width: 901px) and (max-width: 1333px) { .site-foot .foot-mail { position: relative; left: calc((18vw - 240px) / 2 - 3px); } }
 
+/* Services: balanced wrapping; on desktop headings and paragraphs share the same rows across the three columns */
+#services .service .bullets li, #services .service .svc-group, #services .service .svc-desc { text-wrap: balance; }
+@media (min-width: 901px) {
+  #services .service { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+  #services .service .bullets { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+}
+
 /* ==== Edit mode changes (written by the preview editor) ==== */
 /* Fonts below: SIL Open Font License 1.1 */
 @font-face { font-family: "Gelasio"; font-style: italic; font-weight: 400 700; font-display: swap; src: url(fonts/Gelasio-italic-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -825,7 +829,6 @@ a:hover .arrow { transform: translateX(4px); }
   .hero-beat-1 { margin-top: calc(0px + 37px) !important; font-size: calc((1em) * 1.47) !important; }
   .hero-turn { margin-top: calc(25.92px + 16px) !important; font-size: calc((1.5em) * 1.11) !important; }
   .svc-sub { font-size: calc((clamp(22px, 3.36vw, 50px)) * 0.98) !important; margin-top: calc(0.32em + 7px) !important; }
-  #services > div:nth-of-type(1) > div:nth-of-type(2) > article:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) { margin-top: calc(0px + 10px) !important; }
   .how-l1 { font-size: calc((1em) * 0.95) !important; margin-top: calc(0px + 13px) !important; }
   .how-l2 { margin-top: calc(0.3em + 18px) !important; }
   .ab-2 { margin-top: calc(0.06em + 25px) !important; font-size: calc((1em) * 0.93) !important; }
