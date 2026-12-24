@@ -769,6 +769,28 @@ a:hover .arrow { transform: translateX(4px); }
 .bn-copy p + p { margin-top: 14px; }
 @media (max-width: 900px) { .bn { display: block; margin-top: 40px; } .bn-copy { margin-top: 20px; } }
 
+/* Contact and footer refinement: aligned columns, clearer fields, stronger email, tighter footer */
+#connect .cg-2 .cl + .cl { margin-top: 3px; }
+#connect .field input, #connect .field textarea { background: #232321; border-bottom-color: #A4A39D; }
+#connect .field label span { color: #A8A7A2; }
+#connect .connect-email a { font-size: 22px; font-weight: 500; color: #F5F2ED; }
+@media (min-width: 1280px) {
+  #connect .connect-copy { grid-row: 3 / span 4; padding-top: 0; margin-top: -4px; }
+  #connect .connect-email a { font-size: 24px; margin-left: 6px; }
+}
+@media (max-width: 720px) { #connect .connect-email a { display: flex; width: fit-content; } }
+.thanks h1 { max-width: none; }
+.thanks h1 em { display: block; }
+.site-foot { padding-block: clamp(56px, 5.6vw, 80px) calc(32px + env(safe-area-inset-bottom)); }
+.foot-nav a { color: #D0CEC9; }
+.foot-small { margin-top: clamp(40px, 4vw, 56px); align-items: baseline; }
+.foot-small > a[data-email] { font-size: 20px; font-weight: 500; }
+@media (max-width: 720px) {
+  .site-foot { padding-block: 40px calc(24px + env(safe-area-inset-bottom)); }
+  .foot-grid { row-gap: 28px; }
+  .foot-small { margin-top: 20px; gap: 4px 24px; }
+}
+
 /* ==== Edit mode changes (written by the preview editor) ==== */
 /* Fonts below: SIL Open Font License 1.1 */
 @font-face { font-family: "Gelasio"; font-style: italic; font-weight: 400 700; font-display: swap; src: url(fonts/Gelasio-italic-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -797,7 +819,7 @@ a:hover .arrow { transform: translateX(4px); }
   .cg-1 > span:nth-of-type(2) { margin-top: calc(4px + 20px) !important; font-size: calc((1em) * 1.34) !important; }
   .cg-1 > span:nth-of-type(1) { font-size: calc((1em) * 1.07) !important; }
   .cg-2 > span:nth-of-type(1) { margin-top: calc(0px + 22px) !important; }
-  .cg-2 > span:nth-of-type(2) { margin-top: calc(4px + 22px) !important; }
+  .cg-2 > span:nth-of-type(2) { margin-top: calc(4px + 13px) !important; }
   .ab-close { margin-top: calc(clamp(14px, 1.4vw, 20px) + 6px) !important; }
   .ab-3 { font-size: calc((clamp(20px, 2.58vw, 37px)) * 0.9) !important; margin-top: calc(0px + -2px) !important; }
   .ab-1 { margin-top: calc(0px + 23px) !important; }
