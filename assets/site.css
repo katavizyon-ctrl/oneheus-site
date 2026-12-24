@@ -782,6 +782,7 @@ a:hover .arrow { transform: translateX(4px); }
 @media (max-width: 720px) { #connect .connect-email a { display: flex; width: fit-content; } }
 .thanks h1 { max-width: none; }
 .thanks h1 em { display: block; }
+@media (max-width: 371px) { .thanks h1 { font-size: 14vw; } } /* "conversation" must fit very narrow phones */
 .site-foot { padding-block: clamp(56px, 5.6vw, 80px) calc(32px + env(safe-area-inset-bottom)); }
 .foot-nav a { color: #D0CEC9; }
 .foot-grid { row-gap: 0; }
@@ -798,6 +799,9 @@ a:hover .arrow { transform: translateX(4px); }
   .foot-mail { margin-block: -12px; }
   .foot-small { margin-top: 20px; justify-content: flex-start; }
 }
+
+/* Smaller laptops: keep the shifted copyright line inside the screen */
+@media (min-width: 901px) and (max-width: 1399px) { .site-foot .foot-small > span:nth-of-type(1) { translate: calc(var(--pad) - 24px) 0 !important; } }
 
 /* ==== Edit mode changes (written by the preview editor) ==== */
 /* Fonts below: SIL Open Font License 1.1 */
@@ -832,11 +836,12 @@ a:hover .arrow { transform: translateX(4px); }
   .ab-3 { font-size: calc((clamp(20px, 2.58vw, 37px)) * 0.9) !important; margin-top: calc(0px + -2px) !important; }
   .ab-1 { margin-top: calc(0px + 23px) !important; }
   #why-title > span:nth-of-type(2) { margin-top: calc(0.22em + 9px) !important; }
-  .privacy { font-size: calc((14px) * 0.76) !important; }
-  .foot-small > span:nth-of-type(1) { font-size: calc((1em) * 0.89) !important; margin-top: calc(0px + -52px) !important; translate: 16px 0px !important; }
+  .privacy { font-size: calc((14px) * 0.76) !important; translate: 2px 0px !important; }
+  .foot-small > span:nth-of-type(1) { margin-top: calc(0px + -52px) !important; font-size: calc((1em) * 1.09) !important; translate: 65px 0px !important; }
   .bn-word { font-size: calc((clamp(28px, 2.9vw, 42px)) * 1.09) !important; }
   .bn-ipa { font-size: calc((17px) * 1.02) !important; }
-  .foot-mail { font-size: calc((20px) * 1.23) !important; translate: 11px 1px !important; }
+  .foot-mail { font-size: calc((20px) * 1.18) !important; translate: 16px 1px !important; }
+  .connect-email > a:nth-of-type(1) { font-size: calc((24px) * 0.84) !important; }
 }
 @media (max-width: 900px) {
   .hero-sub > strong:nth-of-type(1) { margin-top: calc(0px + -10px) !important; font-size: calc((min(15px, 4.1vw)) * 0.8) !important; }
