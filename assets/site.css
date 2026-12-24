@@ -266,8 +266,8 @@ a:hover .arrow { transform: translateX(4px); }
 @media (max-width: 900px) { .services { grid-template-columns: 1fr; row-gap: 48px; } }
 
 /* ---------- How it works ---------- */
-/* light sections alternate white / cream: about cream, why white, services cream, how white, (contact dark,) faq white */
-#services, #about { background: #EFEBE4; }
+/* light sections alternate white / cream: about white, services cream, why white, how cream, faq white (then contact and footer, both black) */
+#services, #how { background: #EFEBE4; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--gap); margin-top: clamp(48px, 6vw, 88px); counter-reset: step; }
 .step-no { display: block; font-family: var(--display); font-size: clamp(64px, 7vw, 112px); line-height: 1; letter-spacing: -.04em; color: var(--ink); margin-bottom: 26px; font-variation-settings: "SOFT" 100; }
 .step h3 { font-size: clamp(26px, 2.4vw, 34px); margin-bottom: 12px; }
@@ -785,6 +785,7 @@ a:hover .arrow { transform: translateX(4px); }
 .thanks h1 em { display: block; }
 @media (max-width: 371px) { .thanks h1 { font-size: 14vw; } } /* "conversation" must fit very narrow phones */
 .site-foot { padding-block: clamp(56px, 5.6vw, 80px) calc(32px + env(safe-area-inset-bottom)); }
+.site-foot { border-top-color: transparent; } /* contact and footer read as one black closing */
 .foot-nav a { color: #D0CEC9; }
 .foot-grid { row-gap: 0; }
 .foot-mark { grid-row: 1; }
