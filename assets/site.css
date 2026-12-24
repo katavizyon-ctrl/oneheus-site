@@ -803,6 +803,9 @@ a:hover .arrow { transform: translateX(4px); }
 /* Smaller laptops: keep the shifted copyright line inside the screen */
 @media (min-width: 901px) and (max-width: 1399px) { .site-foot .foot-small > span:nth-of-type(1) { translate: calc(var(--pad) - 24px) 0 !important; } }
 
+/* Below 1334px the footer monogram shrinks (18vw): keep the email centred under it */
+@media (min-width: 901px) and (max-width: 1333px) { .site-foot .foot-mail { position: relative; left: calc((18vw - 240px) / 2 - 3px); } }
+
 /* ==== Edit mode changes (written by the preview editor) ==== */
 /* Fonts below: SIL Open Font License 1.1 */
 @font-face { font-family: "Gelasio"; font-style: italic; font-weight: 400 700; font-display: swap; src: url(fonts/Gelasio-italic-latin.woff2) format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -840,7 +843,7 @@ a:hover .arrow { transform: translateX(4px); }
   .foot-small > span:nth-of-type(1) { margin-top: calc(0px + -52px) !important; font-size: calc((1em) * 1.09) !important; translate: 65px 0px !important; }
   .bn-word { font-size: calc((clamp(28px, 2.9vw, 42px)) * 1.09) !important; }
   .bn-ipa { font-size: calc((17px) * 1.02) !important; }
-  .foot-mail { translate: 34px 1px !important; font-size: calc((20px) * 0.96) !important; margin-top: calc(20px + -2px) !important; }
+  .foot-mail { translate: 31px -30px !important; font-size: calc((20px) * 0.96) !important; margin-top: calc(20px + 24px) !important; }
   .connect-email > a:nth-of-type(1) { font-size: calc((24px) * 0.82) !important; }
 }
 @media (max-width: 900px) {
