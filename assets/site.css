@@ -840,7 +840,7 @@ a:hover .arrow { transform: translateX(4px); }
   .foot-small > span:nth-of-type(1) { margin-top: calc(0px + -52px) !important; font-size: calc((1em) * 1.09) !important; translate: 65px 0px !important; }
   .bn-word { font-size: calc((clamp(28px, 2.9vw, 42px)) * 1.09) !important; }
   .bn-ipa { font-size: calc((17px) * 1.02) !important; }
-  .foot-mail { font-size: calc((20px) * 1.18) !important; translate: 16px 1px !important; }
+  .foot-mail { translate: 1px 1px !important; font-size: calc((20px) * 0.96) !important; margin-top: calc(20px + -5px) !important; }
   .connect-email > a:nth-of-type(1) { font-size: calc((24px) * 0.84) !important; }
 }
 @media (max-width: 900px) {
