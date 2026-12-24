@@ -598,7 +598,7 @@ a:hover .arrow { transform: translateX(4px); }
 #how .step .step-text { margin: 0 0 16px; font-size: 16px; font-weight: 400; line-height: 1.55; color: #555555; max-width: 26em; text-wrap: balance; }
 #how .step .step-text:last-child { margin-bottom: 0; }
 @media (min-width: 901px) {
-  #how .step { display: grid; grid-template-rows: subgrid; grid-row: span 5; }
+  #how .step { display: grid; grid-template-rows: subgrid; grid-row: span 4; }
 }
 
 /* ---------- About: statement left, studio introduction right, shared baseline row ---------- */
