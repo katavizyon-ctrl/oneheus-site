@@ -742,6 +742,12 @@ a:hover .arrow { transform: translateX(4px); }
 
 /* Why it matters and Services: no bullet dots, text lines up with the headings */
 #why .service .bullets li, #services .service .bullets li { padding-left: 0; }
+#why .service .bullets li { text-wrap: balance; } /* no single word left on a line */
+/* Desktop: headings, first and second paragraphs share the same rows across the three columns */
+@media (min-width: 901px) {
+  #why .service { display: grid; grid-template-rows: subgrid; grid-row: span 3; }
+  #why .service .bullets { display: grid; grid-template-rows: subgrid; grid-row: span 2; }
+}
 #why .service .bullets li::before, #services .service .bullets li::before { content: none; }
 
 /* Creative Partnership: first paragraph looks like the text in the other two columns */
@@ -818,10 +824,6 @@ a:hover .arrow { transform: translateX(4px); }
   .hero-beat-2 { margin-top: calc(0px + 3px) !important; font-size: calc((1em) * 1.15) !important; }
   .hero-beat-1 { margin-top: calc(0px + 37px) !important; font-size: calc((1em) * 1.47) !important; }
   .hero-turn { margin-top: calc(25.92px + 16px) !important; font-size: calc((1.5em) * 1.11) !important; }
-  #why > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(2) { margin-top: calc(0px + 13px) !important; }
-  #why > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) { margin-top: calc(0px + 10px) !important; }
-  #why > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > ul:nth-of-type(1) > li:nth-of-type(1) { margin-top: calc(0px + -6px) !important; }
-  #why > div:nth-of-type(1) > div:nth-of-type(1) > article:nth-of-type(2) > ul:nth-of-type(1) > li:nth-of-type(2) { margin-top: calc(0px + 16px) !important; }
   .svc-sub { font-size: calc((clamp(22px, 3.36vw, 50px)) * 0.98) !important; margin-top: calc(0.32em + 7px) !important; }
   #services > div:nth-of-type(1) > div:nth-of-type(2) > article:nth-of-type(1) > ul:nth-of-type(1) > li:nth-of-type(1) { margin-top: calc(0px + 10px) !important; }
   .how-l1 { font-size: calc((1em) * 0.95) !important; margin-top: calc(0px + 13px) !important; }
