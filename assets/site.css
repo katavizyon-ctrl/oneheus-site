@@ -856,7 +856,7 @@ a:hover .arrow { transform: translateX(4px); }
   #why-title > span:nth-of-type(1) { font-size: calc((clamp(24px, 3vw, 40px)) * 0.71) !important; }
   #why-title > span:nth-of-type(2) { font-size: calc((clamp(28px, 4.1vw, 56px)) * 0.78) !important; }
   #why-title > span:nth-of-type(3) { font-size: calc((clamp(32px, 5.4vw, 74px)) * 0.82) !important; }
-  .hero-turn { margin-top: calc(16px + 2px) !important; }
+  .hero-turn { margin-top: calc(16px + 2px) !important; font-size: calc((1.5em) * 0.795) !important; }
   .hero-beat-1 { font-size: calc((1em) * 0.89) !important; }
   .claim-2 { font-size: calc((24px) * 0.83) !important; }
   .lede { font-size: calc((clamp(18px, 1.5vw, 21px)) * 1.13) !important; }
